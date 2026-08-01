@@ -118,7 +118,7 @@ struct HomeView: View {
                 }
                 ToolbarItem(placement: .topBarLeading) {
                     Button { path.append(.grammarHome) } label: {
-                        Label("Guides", systemImage: "book")
+                        Label("Reference", systemImage: "book")
                     }
                 }
                 ToolbarItemGroup(placement: .primaryAction) {

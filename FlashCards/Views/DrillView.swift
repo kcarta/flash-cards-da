@@ -67,7 +67,7 @@ struct DrillView: View {
             if let link = current?.link {
                 ToolbarItem(placement: .primaryAction) {
                     Button { guideTarget = GuideTarget(link: link) } label: {
-                        Label("Guide", systemImage: "book")
+                        Label("Reference", systemImage: "book")
                     }
                 }
             }

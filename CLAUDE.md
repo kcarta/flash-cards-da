@@ -41,26 +41,27 @@ Sources live under `FlashCards/` (a **synchronized file group** — see gotchas)
   Optional prose fields are `""`, never `nil`. `Entry.sample` for previews.
 - `Models/SeedEntry.swift` — `Codable` decode-time mirror of one object in a
   bundled `data_*.json`; everything past the core four is optional.
-- `Models/GrammarTopic.swift` — the guide catalog registry: a guide is either
-  `category(String)` (`<type>.md`) or `concept(Concept)` (`concept_*.md`).
-  Also owns category display names, short names, and icons, and is the
-  authority on which `type` values the data may use. `GuideLink` lives here.
+- `Models/GrammarTopic.swift` — the reference catalog registry: a page is
+  either `category(String)` (generated index + optional `<type>.md`) or
+  `concept(Concept)` (markdown-only `concept_*.md`). Also owns category
+  display names, short names, and icons, and is the authority on which `type`
+  values the data may use. `GuideLink` lives here.
 - `Services/Seeder.swift` — loads the bundled JSON into SwiftData.
 - `Services/TTSService.swift` — `@MainActor @Observable` wrapper over
   `AVSpeechSynthesizer`, da-DK, at the *system default* rate.
 - `Views/` — `HomeView` (root: list/search/filter/sessions), `EntryRow`,
   `EntryView` (card session), `EntryCardView`, `DrillView` (cloze drill +
-  its private card), `FilterView`, `GrammarHomeView` (browsable guide index),
-  `GrammarGuideView` (guide rendering: `MarkdownBlock` parser, heading scroll
-  targets, generated `CollocationIndex`, pipe tables as aligned grids),
+  its private card), `FilterView`, `GrammarHomeView` (browsable reference
+  index), `GrammarGuideView` (page rendering: `MarkdownBlock` parser, heading
+  scroll targets, the generated `CategoryIndex`, pipe tables as aligned grids),
   `GrammarRulesSheet`, `SettingsView`.
 - `Helpers/` — `EntrySearch` (search filter + relevance ranking),
   `DrillGenerator` (cloze cards), `InlineMarkdown` (shared inline-markdown
   `Text`), `SymbolHelper` (SF Symbol fallback), `AppTheme` (accent palette).
-- `Resources/` — `data_*.json` content + `grammar_rules/*.md` guides
-  (per-category `<type>.md` and cross-cutting `concept_*.md`).
-- `docs/app-icon.svg` — app-icon design source. **Still the Russian app's
-  art** — regenerating it is outstanding work.
+- `Resources/` — `data_*.json` content + `grammar_rules/*.md` reference pages
+  (per-category `<type>.md`, **optional**, and cross-cutting `concept_*.md`).
+- `docs/app-icon.svg` — app-icon design reference: a bold white **Æ** on the
+  theme blue gradient.
 
 Test targets: `FlashCardsTests/` (unit) and `FlashCardsUITests/` (UI).
 
@@ -94,19 +95,31 @@ Inherited from the Russian app's Liquid Glass modernization (HIG + WWDC 2026):
   footer) per face — don't reintroduce independently-pinned ZStack layers; they
   overlap under long phrases / large Dynamic Type. Text is style-relative with
   `minimumScaleFactor`, never fixed point sizes.
-- **App icon:** design source is `docs/app-icon.svg`; PNGs generated with
-  ImageMagick (IM can't render SVG text — draw natively with `-annotate` and an
-  explicit font path). The iOS 1024 must have **no alpha** (App Store rule).
+- **App icon:** a bold white Æ on the theme blue. `docs/app-icon.svg` is the
+  design *reference*; the shipped PNG is drawn with ImageMagick, which can't
+  render SVG text. Render the glyph, **trim it to its true bounding box and
+  re-center** — Æ has uneven side bearings, so em-box centering leaves it
+  visibly off to one side. The iOS 1024 must have **no alpha** (App Store rule):
+
+  ```sh
+  magick -background none -fill white -font '/System/Library/Fonts/Supplemental/Arial Black.ttf' \
+    -pointsize 800 label:'Æ' -trim +repage glyph.png
+  magick glyph.png -resize 640x640 -background none -gravity center -extent 1024x1024 centered.png
+  magick -size 1024x1024 gradient:'#3EA0FF-#0A63E6' centered.png -composite -alpha off \
+    PNG24:FlashCards/Assets.xcassets/AppIcon.appiconset/icon-1024.png
+  ```
 
 Deferred (with reasons):
 
 - **Concentric corners** (`ConcentricRectangle` / `rect(corners:)`) — iOS 27
   APIs, absent from the iOS 26.4 SDK. Card keeps a fixed 28pt radius.
-- **Guide markdown renderer** stays minimal and purpose-built (`MarkdownBlock`
-  in `GrammarGuideView`): headings, bullets, inline emphasis, soft-wrapped
-  paragraph joining, and pipe tables. **No link syntax** — `[Foo]` renders
-  literally, so cross-references between guides are written as plain prose.
-  No third-party markdown library; extend the parser only when a guide needs it.
+- **Markdown renderer** stays minimal and purpose-built (`MarkdownBlock` in
+  `GrammarGuideView`): headings, bullets, inline emphasis, soft-wrapped
+  paragraph joining, and pipe tables — including **headerless** tables, where
+  an all-empty header row (`| | |`) suppresses the label strip and divider.
+  **No link syntax** — `[Foo]` renders literally, so cross-references between
+  pages are written as plain prose. No third-party markdown library; extend
+  the parser only when a page actually needs it.
 - **Bottom-bar search/filters** — `DefaultToolbarItem(kind: .search)` in
   `.bottomBar` hits a confirmed framework bug on iOS 26.4+ (FB21958289: any
   bottomBar item breaks the UIKit toolbar hierarchy). Revisit when Apple fixes it.
@@ -132,8 +145,12 @@ Deferred (with reasons):
   rather than letting the drill pool silently shrink — this is the Danish
   analogue of the Russian app's stress-mark invariant, and the main reason the
   test suite exists.
-- **Categories in the data must exist in `GrammarTopic.categoryNames`**, and
-  every category needs its `<type>.md`. Both are asserted.
+- **Categories in the data must exist in `GrammarTopic.categoryNames`** —
+  asserted. A category's `<type>.md` is **optional**: its page is built from
+  the generated `CategoryIndex`, and markdown is added only where there's
+  something the content can't express (currently just `collocation`, `pair`,
+  `particle`). Missing markdown renders nothing, not an error banner. Concept
+  pages *are* markdown-only, so those are asserted to exist.
 - **Guide heading anchors are substring-matched**
   (`GrammarGuideView.headingLine`), so headings need distinct, stable names —
   renaming one silently breaks its deep-links.
@@ -176,9 +193,17 @@ Settled decisions — don't re-propose these:
 - **Single-user app: no accessibility work for its own sake.** Keep the
   zero-cost habits of idiomatic SwiftUI (`Label` in toolbars, Dynamic Type
   scaling); don't add dedicated accessibility features.
+- **Reference pages are quick-look, never explanatory.** The reader is an
+  expert on Danish grammar with better study material than this app will ever
+  have; he is not to be *taught* concepts here. Long-form explanation was
+  written once and rejected — no essays, no "how V2 works", no register
+  tutorials. Tables, contrast lists, and generated indexes only. If a page
+  can't be scanned in a few seconds it's the wrong shape.
 - **Generated reference content beats hand-written tables.** Where the content
-  can power a guide (`CollocationIndex`), generate it — generated views can't
-  drift.
+  can power a page (`CategoryIndex`), generate it — generated views can't
+  drift, and they grow by themselves as entries are added. Markdown is the
+  fallback for facts the data can't express (false friends, the particle
+  placement rule, literal time/place prepositions), not the default.
 
 Exploratory ideas that never graduated live in the README backlog. If one is
 picked up, write a short spec first, and retire it into this file when it ships.

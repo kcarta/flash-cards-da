@@ -30,7 +30,7 @@
 /* End PBXContainerItemProxy section */
 
 /* Begin PBXFileReference section */
-		010BD0AE301217C700E8069B /* FlashCards.xctestplan */ = {isa = PBXFileReference; lastKnownFileType = file; path = FlashCards.xctestplan; sourceTree = "<group>"; };
+		010BD0AE301217C700E8069B /* FlashCards.xctestplan */ = {isa = PBXFileReference; lastKnownFileType = text; path = FlashCards.xctestplan; sourceTree = "<group>"; };
 		01C1E9AB300FDAED00F2A07D /* FlashCards.app */ = {isa = PBXFileReference; explicitFileType = wrapper.application; includeInIndex = 0; path = FlashCards.app; sourceTree = BUILT_PRODUCTS_DIR; };
 		01C1E9BA300FDAEE00F2A07D /* FlashCardsTests.xctest */ = {isa = PBXFileReference; explicitFileType = wrapper.cfbundle; includeInIndex = 0; path = FlashCardsTests.xctest; sourceTree = BUILT_PRODUCTS_DIR; };
 		01C1E9C4300FDAEE00F2A07D /* FlashCardsUITests.xctest */ = {isa = PBXFileReference; explicitFileType = wrapper.cfbundle; includeInIndex = 0; path = FlashCardsUITests.xctest; sourceTree = BUILT_PRODUCTS_DIR; };

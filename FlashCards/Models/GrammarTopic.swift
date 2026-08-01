@@ -1,48 +1,52 @@
 import Foundation
 
-/// The guide catalog — the single source of truth for which guides exist and
-/// how they present (display name, SF Symbol, bundle resource). A guide is
-/// either per-category (the `<type>.md` files, one per trouble category) or a
-/// cross-cutting *concept* guide (`concept_*.md` — prepositions, word order,
-/// register). The grammar home and deep-link resolution both consume this
-/// registry; views never enumerate guides on their own.
+/// The reference catalog — the single source of truth for which pages exist
+/// and how they present (display name, SF Symbol, bundle resource).
+///
+/// These are **quick-look references, not explanatory guides**. The reader is
+/// an expert on Danish grammar and has better material for actual study; what
+/// this app owes him is a fast lookup. So each page is built the other way
+/// round from a textbook: a generated index carries everything derivable from
+/// the content, and the markdown holds only the handful of facts the data
+/// *can't* express. Several categories therefore ship no markdown at all.
+///
+/// A page is either per-category (the trouble categories, each backed by a
+/// generated index and an optional `<type>.md`) or a cross-cutting *concept*
+/// page (`concept_*.md`, markdown-only).
 nonisolated enum GrammarTopic: Hashable, Identifiable {
     case category(String)
     case concept(Concept)
 
-    /// The cross-cutting concept guides, in reading order. Defined ahead of
-    /// their content: a concept only enters the visible catalog
-    /// (`GrammarTopic.concepts`) once its markdown ships.
+    /// Cross-cutting reference pages — the ones that aren't about a single
+    /// category. Deliberately few: a concept earns a page only when it's
+    /// pure lookup material that no category's index would carry.
+    /// `prepositions` covers the *literal* temporal and spatial uses; the
+    /// verb-bound ones live on the Collocations page, generated from the
+    /// content, so the two never overlap.
     enum Concept: String, CaseIterable, Identifiable {
-        case prepositions, wordOrder, register
+        case prepositions
 
         var id: String { rawValue }
 
         var displayName: String {
             switch self {
-            case .prepositions: "Prepositions"
-            case .wordOrder: "Word Order"
-            case .register: "Register & Tone"
+            case .prepositions: "Prepositions of Time & Place"
             }
         }
 
         var symbolName: String {
             switch self {
-            case .prepositions: "arrow.triangle.branch"
-            case .wordOrder: "text.word.spacing"
-            case .register: "dial.medium"
+            case .prepositions: "clock.badge.questionmark"
             }
         }
 
         /// Markdown bundle resource. The `concept_` prefix is load-bearing:
         /// the synchronized file group flattens resource subdirectories into
         /// the bundle root, so concept files must never collide with the
-        /// `<type>.md` category guides.
+        /// `<type>.md` category pages.
         var resourceName: String {
             switch self {
             case .prepositions: "concept_prepositions"
-            case .wordOrder: "concept_word_order"
-            case .register: "concept_register"
             }
         }
     }
@@ -56,22 +60,13 @@ nonisolated enum GrammarTopic: Hashable, Identifiable {
 
     static let categories: [GrammarTopic] = categoryNames.map(GrammarTopic.category)
 
-    /// Concept guides whose markdown has shipped. Filtering on the bundle
-    /// keeps the catalog honest while the guides are written one at a time —
-    /// a concept appears the moment its `concept_*.md` lands, and a
-    /// listed-but-missing guide can't happen.
+    /// Concept pages whose markdown has shipped. Filtering on the bundle keeps
+    /// the catalog honest: a concept appears the moment its `concept_*.md`
+    /// lands, and — since concept pages have no generated half to fall back
+    /// on — a listed-but-blank page can't happen.
     static let concepts: [GrammarTopic] = Concept.allCases
         .filter { Bundle.main.url(forResource: $0.resourceName, withExtension: "md") != nil }
         .map(GrammarTopic.concept)
-
-    /// Browse order for the guide index: concepts first, then categories.
-    static let all: [GrammarTopic] = concepts + categories
-
-    /// The prepositions concept guide, or nil while its markdown hasn't
-    /// shipped — collocation deep-links target it when present and fall back
-    /// to the category guide otherwise.
-    static let prepositionsGuide: GrammarTopic? =
-        concepts.contains(.concept(.prepositions)) ? .concept(.prepositions) : nil
 
     // MARK: Presentation
 

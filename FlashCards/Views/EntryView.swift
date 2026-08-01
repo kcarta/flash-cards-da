@@ -75,7 +75,7 @@ struct EntryView: View {
                     Button {
                         guideTarget = GuideTarget(link: GuideLink(topic: .category(current.type)))
                     } label: {
-                        Label("Guide", systemImage: "book")
+                        Label("Reference", systemImage: "book")
                     }
                 }
             }

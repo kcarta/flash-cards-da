@@ -1,27 +1,25 @@
 import SwiftUI
 
-/// The browsable guide index, for the longer sit-down: someone opens the app
-/// *to read*, not only to flip cards. Lists the registry's catalog (concepts
-/// first, then categories), each row pushing its guide. The contextual guide
-/// sheet from the card toolbar stays — that's the quick path; this is the
-/// browse path.
+/// The reference index. Lists the catalog — the cross-cutting pages first,
+/// then one per category — each row pushing its page. The contextual sheet
+/// from the card toolbar stays as the quick path; this is the browse path.
 struct GrammarHomeView: View {
     var body: some View {
         List {
             if !GrammarTopic.concepts.isEmpty {
-                Section("Concepts") {
+                Section("General") {
                     ForEach(GrammarTopic.concepts) { topic in
                         row(topic)
                     }
                 }
             }
-            Section("Categories") {
+            Section("By category") {
                 ForEach(GrammarTopic.categories) { topic in
                     row(topic)
                 }
             }
         }
-        .navigationTitle("Guides")
+        .navigationTitle("Reference")
     }
 
     private func row(_ topic: GrammarTopic) -> some View {

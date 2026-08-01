@@ -70,20 +70,37 @@ final class ContentTests: XCTestCase {
         }
     }
 
-    /// Every category and every declared concept has its markdown shipped
-    /// (loaded by basename — the synchronized group flattens the bundle).
+    /// Every declared concept has its markdown shipped (loaded by basename —
+    /// the synchronized group flattens the bundle). Concept pages are
+    /// markdown-only, so a missing file leaves a genuinely blank page.
+    ///
+    /// Categories are deliberately *not* asserted here: they render a
+    /// generated index and ship markdown only where there's something the
+    /// content can't express, so most have none. See `GrammarTopic`.
     @MainActor
-    func testGuidesExistForEveryTopic() {
-        for type in GrammarTopic.categoryNames {
-            XCTAssertNotNil(
-                Bundle.main.url(forResource: type, withExtension: "md"),
-                "Missing category guide \(type).md"
-            )
-        }
+    func testMarkdownExistsForEveryConcept() {
         for concept in GrammarTopic.Concept.allCases {
             XCTAssertNotNil(
                 Bundle.main.url(forResource: concept.resourceName, withExtension: "md"),
-                "Missing concept guide \(concept.resourceName).md"
+                "Missing concept page \(concept.resourceName).md"
+            )
+        }
+    }
+
+    /// Every category page has something to show: a generated index needs
+    /// entries in that category, so a category listed in the catalog with no
+    /// content and no markdown would push a blank page.
+    @MainActor
+    func testEveryCategoryPageHasContent() throws {
+        var populated = Set<String>()
+        for file in Seeder.dataFiles {
+            for seed in try Seeder.load(file) { populated.insert(seed.type) }
+        }
+        for type in GrammarTopic.categoryNames {
+            let hasMarkdown = Bundle.main.url(forResource: type, withExtension: "md") != nil
+            XCTAssertTrue(
+                populated.contains(type) || hasMarkdown,
+                "Category '\(type)' has neither entries nor a \(type).md — its page would be blank"
             )
         }
     }

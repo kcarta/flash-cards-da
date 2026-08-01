@@ -1,14 +1,16 @@
 import SwiftUI
 import SwiftData
 
-/// The rendered guide for a topic (category or concept): loads the topic's
-/// markdown from the bundle (flattened to the bundle root by the synchronized
-/// group, so no subdirectory) into the minimal markdown renderer.
+/// A rendered reference page.
+///
+/// Two parts, either of which may be absent: the topic's markdown (loaded from
+/// the bundle, flattened to the bundle root by the synchronized group, so no
+/// subdirectory), and — for a category — the generated index of everything in
+/// that category. Most categories ship no markdown and are index-only; see
+/// `GrammarTopic` for why the split falls where it does.
 ///
 /// `scrollTo` jumps to the first heading containing the given text; no match
-/// means no scroll. The prepositions concept guide additionally appends the
-/// generated collocation index, so the one page that most needs to stay in
-/// step with the content can't drift from it.
+/// means no scroll.
 struct GrammarGuideView: View {
     let topic: GrammarTopic
     var scrollTo: String?
@@ -20,9 +22,11 @@ struct GrammarGuideView: View {
                 // Cap the measure so lines stay readable on iPad; the capped
                 // column centers in the remaining space.
                 VStack(alignment: .leading, spacing: 20) {
-                    MarkdownText(markdown: markdown)
-                    if topic == .concept(.prepositions) {
-                        CollocationIndex()
+                    if !markdown.isEmpty {
+                        MarkdownText(markdown: markdown)
+                    }
+                    if case .category(let type) = topic {
+                        CategoryIndex(type: type)
                     }
                 }
                 .frame(maxWidth: 680, alignment: .leading)
@@ -49,48 +53,75 @@ struct GrammarGuideView: View {
         }
     }
 
+    /// The topic's markdown, or "" when it ships none. Absent markdown is a
+    /// normal state for an index-only category, not an error — the caller
+    /// simply renders nothing for that part of the page.
     private func loadMarkdown() -> String {
         guard
             let url = Bundle.main.url(forResource: topic.resource, withExtension: "md"),
             let text = try? String(contentsOf: url, encoding: .utf8)
-        else { return "No guide found for \(topic.displayName)." }
+        else { return "" }
         return text
     }
 }
 
-/// Every collocation in the content, grouped by the preposition it takes —
-/// one card per preposition, each row a phrase with its gloss. Generated
-/// straight from the store (the `cloze` token *is* the preposition for this
-/// category), so it can never drift from the content: the same philosophy as
-/// the Russian app's prepositions-by-case index. This is the page to open when
-/// the question is "which verbs take *af*?".
-struct CollocationIndex: View {
-    @Query(filter: #Predicate<Entry> { $0.type == "collocation" }, sort: \Entry.danish)
-    private var collocations: [Entry]
+/// Everything in one category, straight from the store — the substance of a
+/// reference page. Generated rather than written, so it can't drift from the
+/// content and grows by itself as entries are added.
+///
+/// Collocations group by the preposition they take (the `cloze` token *is* the
+/// preposition for that category), which makes the page answer "which verbs
+/// take *af*?" at a glance. Every other category is one flat alphabetical
+/// list. A second line appears where the category has something short worth
+/// showing under the headword: the literal reading for an idiom, the example
+/// for a particle.
+struct CategoryIndex: View {
+    private let type: String
+    @Query private var entries: [Entry]
 
-    private var groups: [(preposition: String, entries: [Entry])] {
-        Dictionary(grouping: collocations.filter { !$0.cloze.isEmpty }, by: \.cloze)
+    init(type: String) {
+        self.type = type
+        _entries = Query(filter: #Predicate<Entry> { $0.type == type }, sort: \Entry.danish)
+    }
+
+    private var groupsByPreposition: [(preposition: String, entries: [Entry])] {
+        Dictionary(grouping: entries.filter { !$0.cloze.isEmpty }, by: \.cloze)
             .map { (preposition: $0.key, entries: $0.value) }
             .sorted { $0.preposition < $1.preposition }
     }
 
     var body: some View {
         VStack(alignment: .leading, spacing: 16) {
-            if !groups.isEmpty {
-                Text("By preposition")
-                    .font(.title3.bold())
-                ForEach(groups, id: \.preposition) { group in
-                    card(group.preposition, group.entries)
+            if type == "collocation" {
+                ForEach(groupsByPreposition, id: \.preposition) { group in
+                    card(heading: group.preposition, group.entries)
                 }
+            } else if !entries.isEmpty {
+                card(heading: nil, entries)
             }
         }
     }
 
-    private func card(_ preposition: String, _ entries: [Entry]) -> some View {
+    /// The second line under a headword, or nil where the category has none.
+    private func detail(_ entry: Entry) -> String? {
+        switch type {
+        case "idiom": entry.literalGloss.isEmpty ? nil : "lit. \(entry.literalGloss)"
+        case "particle": entry.example.isEmpty ? nil : entry.example
+        default: nil
+        }
+    }
+
+    private func card(heading: String?, _ entries: [Entry]) -> some View {
         VStack(alignment: .leading, spacing: 10) {
-            Text(preposition)
-                .font(.headline)
-                .foregroundStyle(.tint)
+            if let heading {
+                Text(heading)
+                    .font(.headline)
+                    .foregroundStyle(.tint)
+            }
+            // Headword and gloss share a two-column row so the page scans
+            // vertically; the detail line spans both columns underneath rather
+            // than sitting in column one, where a long example would starve
+            // the gloss of width and wrap it to ragged fragments.
             Grid(alignment: .leadingFirstTextBaseline, horizontalSpacing: 20, verticalSpacing: 6) {
                 ForEach(entries) { entry in
                     GridRow {
@@ -101,6 +132,17 @@ struct CollocationIndex: View {
                             .font(.callout)
                             .foregroundStyle(.secondary)
                             .gridColumnAlignment(.leading)
+                    }
+                    if let detail = detail(entry) {
+                        GridRow {
+                            Text(detail)
+                                .font(.caption)
+                                .italic()
+                                .foregroundStyle(.tertiary)
+                                .fixedSize(horizontal: false, vertical: true)
+                                .padding(.bottom, 4)
+                                .gridCellColumns(2)
+                        }
                     }
                 }
             }
@@ -245,12 +287,23 @@ enum MarkdownBlock: Equatable, Identifiable {
 
 /// A parsed pipe table as an aligned grid: emphasized header row over a
 /// divider, body cells with inline markdown, in a card treatment.
+///
+/// A table whose header cells are all empty (`| | |`) renders headerless — no
+/// label row, no divider. The reference pages lean on that: a two-column
+/// lookup of term against gloss needs no column titles, and an empty labelled
+/// strip above it is just noise.
 private struct MarkdownTableView: View {
     let rows: [[String]]
 
+    /// Whether the first row carries any actual label.
+    private var header: [String]? {
+        guard let first = rows.first, first.contains(where: { !$0.isEmpty }) else { return nil }
+        return first
+    }
+
     var body: some View {
         Grid(alignment: .leadingFirstTextBaseline, horizontalSpacing: 16, verticalSpacing: 8) {
-            if let header = rows.first {
+            if let header {
                 GridRow {
                     ForEach(Array(header.enumerated()), id: \.offset) { _, cell in
                         Text(cell)

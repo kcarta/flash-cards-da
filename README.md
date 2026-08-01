@@ -47,9 +47,10 @@ So this app is built for **activation, not learning**:
   answered
 - Danish text-to-speech at natural speed, for the phrase alone or inside its
   example sentence
-- Guides per category plus cross-cutting ones on prepositions, word order, and
-  register — including a by-preposition collocation index generated from the
-  content, so it can't drift
+- Quick-look reference pages, not tutorials — each is a generated index of
+  everything in that category (collocations grouped by the preposition they
+  take), plus the odd short table for things the content can't express, like
+  false friends and particle placement
 - Selectable accent colour
 
 ## Adding content

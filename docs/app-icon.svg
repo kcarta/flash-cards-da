@@ -1,6 +1,12 @@
 <svg width="1024" height="1024" viewBox="0 0 1024 1024" xmlns="http://www.w3.org/2000/svg">
-  <!-- App icon: bold Cyrillic "Я" on the app's blue. Full-bleed; the system
-       masks the rounded-rect corners, so no corner rounding here. -->
+  <!-- App icon: bold "Æ" on the app's blue. Full-bleed; the system masks the
+       rounded-rect corners, so no corner rounding here.
+
+       This file is the design *reference*. ImageMagick can't render SVG text,
+       so the shipped PNG is drawn natively from the glyph — see the recipe in
+       CLAUDE.md ("App icon"). The glyph is trimmed to its true bounding box
+       and re-centered rather than relying on the em box: Æ carries uneven side
+       bearings, so text-anchor centering leaves it visibly off to one side. -->
   <defs>
     <linearGradient id="bg" x1="0" y1="0" x2="0" y2="1">
       <stop offset="0" stop-color="#3EA0FF"/>
@@ -10,5 +16,5 @@
   <rect width="1024" height="1024" fill="url(#bg)"/>
   <text x="512" y="720" text-anchor="middle"
         font-family="Arial Black, Arial, sans-serif" font-weight="900"
-        font-size="720" fill="#FFFFFF">Я</text>
+        font-size="640" fill="#FFFFFF">Æ</text>
 </svg>
