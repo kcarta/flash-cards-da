@@ -1,0 +1,38 @@
+{
+  "configurations" : [
+    {
+      "id" : "FC584A29-9CA2-4260-A566-6321FEA57E9C",
+      "name" : "Test Scheme Action",
+      "options" : {
+
+      }
+    }
+  ],
+  "defaultOptions" : {
+    "performanceAntipatternCheckerEnabled" : true,
+    "targetForVariableExpansion" : {
+      "containerPath" : "container:FlashCards.xcodeproj",
+      "identifier" : "01C1E9AA300FDAED00F2A07D",
+      "name" : "FlashCards"
+    }
+  },
+  "testTargets" : [
+    {
+      "parallelizable" : true,
+      "target" : {
+        "containerPath" : "container:FlashCards.xcodeproj",
+        "identifier" : "01C1E9B9300FDAEE00F2A07D",
+        "name" : "FlashCardsTests"
+      }
+    },
+    {
+      "parallelizable" : true,
+      "target" : {
+        "containerPath" : "container:FlashCards.xcodeproj",
+        "identifier" : "01C1E9C3300FDAEE00F2A07D",
+        "name" : "FlashCardsUITests"
+      }
+    }
+  ],
+  "version" : 1
+}

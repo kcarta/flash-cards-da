@@ -1,0 +1,79 @@
+[
+    {
+        "danish": "afhænge af",
+        "english": "to depend on",
+        "type": "collocation",
+        "icon": "arrow.triangle.branch",
+        "example": "Det afhænger helt af vejret.",
+        "exampleTranslation": "That depends entirely on the weather.",
+        "usage": "Always **af**. English \"depend *on*\" pulls towards *på*, which is wrong here.",
+        "register": "neutral",
+        "cloze": "af"
+    },
+    {
+        "danish": "glæde sig til",
+        "english": "to look forward to",
+        "type": "collocation",
+        "icon": "calendar.badge.clock",
+        "example": "Jeg glæder mig til at se jer på lørdag.",
+        "exampleTranslation": "I'm looking forward to seeing you on Saturday.",
+        "usage": "**til** points forward, at something still to come. Contrast *glæde sig over*, which is about something that already happened.",
+        "register": "neutral",
+        "cloze": "til"
+    },
+    {
+        "danish": "glæde sig over",
+        "english": "to be pleased about",
+        "type": "collocation",
+        "icon": "face.smiling",
+        "example": "Vi glæder os over det gode resultat.",
+        "exampleTranslation": "We're pleased about the good result.",
+        "usage": "**over** looks back at something that has happened. Swapping it for *til* turns the sentence into anticipation.",
+        "register": "neutral",
+        "cloze": "over"
+    },
+    {
+        "danish": "tage stilling til",
+        "english": "to decide on; to take a position on",
+        "type": "collocation",
+        "icon": "checklist",
+        "example": "Vi skal tage stilling til budgettet inden fredag.",
+        "exampleTranslation": "We need to make a decision on the budget before Friday.",
+        "usage": "Office-standard for putting a decision on the table. Fixed as **til** — no alternative preposition works.",
+        "register": "formal",
+        "cloze": "til"
+    },
+    {
+        "danish": "være god til",
+        "english": "to be good at",
+        "type": "collocation",
+        "icon": "star",
+        "example": "Hun er rigtig god til at forklare svære ting.",
+        "exampleTranslation": "She's really good at explaining difficult things.",
+        "usage": "**til**, never *i* or *ved*. The same pattern runs through *dygtig til*, *dårlig til*.",
+        "register": "neutral",
+        "cloze": "til"
+    },
+    {
+        "danish": "bestå af",
+        "english": "to consist of",
+        "type": "collocation",
+        "icon": "square.stack",
+        "example": "Holdet består af fem personer.",
+        "exampleTranslation": "The team consists of five people.",
+        "usage": "**bestå af** = to be made up of. Don't confuse it with *bestå i*, which names what something essentially amounts to: *Opgaven består i at rydde op.*",
+        "register": "neutral",
+        "cloze": "af"
+    },
+    {
+        "danish": "tænke over",
+        "english": "to think something over; to reflect on",
+        "type": "collocation",
+        "icon": "brain",
+        "example": "Jeg har tænkt over dit forslag.",
+        "exampleTranslation": "I've thought your suggestion over.",
+        "usage": "**over** = weigh it up deliberately. **på** = merely have it in mind (*jeg tænker på dig*). Choosing the wrong one changes how considered you sound.",
+        "register": "neutral",
+        "cloze": "over"
+    }
+]

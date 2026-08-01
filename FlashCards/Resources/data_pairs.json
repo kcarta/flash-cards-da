@@ -1,0 +1,68 @@
+[
+    {
+        "danish": "nogle / nogen",
+        "english": "some / any, anyone",
+        "type": "pair",
+        "icon": "person.2",
+        "example": "Nogle af dem kom, men der var ikke nogen fra ledelsen.",
+        "exampleTranslation": "Some of them came, but there wasn't anyone from management.",
+        "usage": "**nogle** = \"some\", a subset of a plural. **nogen** = \"any / anyone / anybody\", and it's what you use in negatives and questions. Danes get this wrong in writing constantly; in speech both are said *noen*, which is why it stays slippery.",
+        "register": "written",
+        "cloze": "Nogle"
+    },
+    {
+        "danish": "ligge / lægge",
+        "english": "to lie (be lying) / to lay (put down)",
+        "type": "pair",
+        "icon": "arrow.up.arrow.down",
+        "example": "Læg bogen på bordet, så den ligger klar til i morgen.",
+        "exampleTranslation": "Put the book on the table so it's lying ready for tomorrow.",
+        "usage": "**ligge** is the state and takes no object — *bogen ligger der*. **lægge** is the act of placing and always takes one — *jeg lægger bogen der*. Same split as English lie/lay, which English speakers also routinely muddle.",
+        "register": "neutral",
+        "cloze": "Læg"
+    },
+    {
+        "danish": "hvis / om",
+        "english": "if (conditional) / if, whether (indirect question)",
+        "type": "pair",
+        "icon": "questionmark.diamond",
+        "example": "Jeg ved ikke, om han kommer, hvis det regner.",
+        "exampleTranslation": "I don't know whether he's coming if it rains.",
+        "usage": "**hvis** states a condition. **om** introduces an indirect yes/no question — wherever English could say \"whether\", Danish must use *om*. English \"if\" covers both, which is exactly why this one slips.",
+        "register": "neutral",
+        "cloze": "om"
+    },
+    {
+        "danish": "sin / hans, hendes",
+        "english": "his/her own / his, her (someone else's)",
+        "type": "pair",
+        "icon": "arrow.left.arrow.right",
+        "example": "Peter kørte i sin bil, ikke i hans.",
+        "exampleTranslation": "Peter drove his own car, not the other man's.",
+        "usage": "**sin/sit/sine** point back to the subject of the same clause; **hans/hendes** point at someone else. The example says Peter drove *his own* car rather than another man's — swap them and you change who owns the car.",
+        "register": "neutral",
+        "cloze": "sin"
+    },
+    {
+        "danish": "at / og",
+        "english": "to (infinitive marker) / and",
+        "type": "pair",
+        "icon": "textformat",
+        "example": "Jeg prøver at nå det, og så ringer jeg.",
+        "exampleTranslation": "I'll try to make it, and then I'll call.",
+        "usage": "**at** stands before an infinitive; **og** joins two finite verbs. Both are said *å* in speech, so the error is purely a written one. Test by translating: \"to\" → *at*, \"and\" → *og*.",
+        "register": "written",
+        "cloze": "at"
+    },
+    {
+        "danish": "eventuelt",
+        "english": "possibly, if need be",
+        "type": "pair",
+        "icon": "exclamationmark.triangle",
+        "example": "Vi kan eventuelt tage mødet på Teams.",
+        "exampleTranslation": "We could always take the meeting on Teams.",
+        "usage": "A false friend: it does **not** mean \"eventually\". That's *til sidst* or *i sidste ende*. *Eventuelt* offers a fallback option — often abbreviated *evt.* in writing.",
+        "register": "neutral",
+        "cloze": "eventuelt"
+    }
+]

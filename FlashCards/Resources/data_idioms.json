@@ -1,0 +1,74 @@
+[
+    {
+        "danish": "at gøre nogen en bjørnetjeneste",
+        "english": "to do someone a disservice while meaning to help",
+        "type": "idiom",
+        "icon": "pawprint",
+        "example": "Du gør ham en bjørnetjeneste ved at skrive opgaven for ham.",
+        "exampleTranslation": "You're doing him no favours by writing the assignment for him.",
+        "literalGloss": "to do someone a bear-favour",
+        "usage": "From the fable where the bear swats a fly off its sleeping master — and crushes him. The help is what causes the harm. Younger speakers sometimes use it to mean simply *a big favour*; the standard sense is the harmful one.",
+        "register": "neutral",
+        "cloze": "bjørnetjeneste"
+    },
+    {
+        "danish": "at have en høne at plukke med nogen",
+        "english": "to have a bone to pick with someone",
+        "type": "idiom",
+        "icon": "bird",
+        "example": "Jeg har en høne at plukke med dig.",
+        "exampleTranslation": "I've got a bone to pick with you.",
+        "literalGloss": "to have a hen to pluck with someone",
+        "usage": "Half-joking in tone — it announces a grievance you intend to raise, not a real quarrel.",
+        "register": "casual",
+        "cloze": "høne"
+    },
+    {
+        "danish": "at slå to fluer med ét smæk",
+        "english": "to kill two birds with one stone",
+        "type": "idiom",
+        "icon": "ant",
+        "example": "Hvis vi mødes i byen, slår vi to fluer med ét smæk.",
+        "exampleTranslation": "If we meet in town, we kill two birds with one stone.",
+        "literalGloss": "to strike two flies with one swat",
+        "usage": "Everyday and register-neutral — safe in a meeting.",
+        "register": "neutral",
+        "cloze": "fluer"
+    },
+    {
+        "danish": "at træde i spinaten",
+        "english": "to put your foot in it",
+        "type": "idiom",
+        "icon": "leaf",
+        "example": "Jeg trådte vist i spinaten til mødet i går.",
+        "exampleTranslation": "I think I put my foot in it at the meeting yesterday.",
+        "literalGloss": "to step in the spinach",
+        "usage": "Self-deprecating: you say it about your own blunder far more often than someone else's.",
+        "register": "casual",
+        "cloze": "spinaten"
+    },
+    {
+        "danish": "at gå som varmt brød",
+        "english": "to sell like hot cakes",
+        "type": "idiom",
+        "icon": "flame",
+        "example": "Billetterne gik som varmt brød.",
+        "exampleTranslation": "The tickets sold like hot cakes.",
+        "literalGloss": "to go like warm bread",
+        "usage": "Only about things selling or being snapped up — not about a person doing well.",
+        "register": "neutral",
+        "cloze": "brød"
+    },
+    {
+        "danish": "at have ben i næsen",
+        "english": "to have backbone; to stand your ground",
+        "type": "idiom",
+        "icon": "figure.stand",
+        "example": "Hun har ben i næsen — hun siger tydeligt fra.",
+        "exampleTranslation": "She's got backbone — she makes it clear when she's not having it.",
+        "literalGloss": "to have bones in the nose",
+        "usage": "Praise, not criticism: it describes someone who won't be pushed around.",
+        "register": "casual",
+        "cloze": "ben"
+    }
+]

@@ -1,0 +1,68 @@
+[
+    {
+        "danish": "jo",
+        "english": "as you know; after all",
+        "type": "particle",
+        "icon": "sparkles",
+        "example": "Det ved du jo godt.",
+        "exampleTranslation": "You know that perfectly well.",
+        "usage": "Marks the statement as common ground the listener already shares. Leaving it out makes the same sentence sound like new information — or like a correction.",
+        "register": "neutral",
+        "cloze": "jo"
+    },
+    {
+        "danish": "da",
+        "english": "surely; but come on",
+        "type": "particle",
+        "icon": "exclamationmark.bubble",
+        "example": "Det kan du da ikke mene!",
+        "exampleTranslation": "You can't be serious!",
+        "usage": "Mild contradiction, or an appeal to what ought to be obvious. Carries a touch of indignation — friendly among friends, sharp with a stranger.",
+        "register": "casual",
+        "cloze": "da"
+    },
+    {
+        "danish": "vel",
+        "english": "surely; right?",
+        "type": "particle",
+        "icon": "questionmark.bubble",
+        "example": "Du er vel ikke sur?",
+        "exampleTranslation": "You're not upset, are you?",
+        "usage": "Fishes for agreement, the way an English tag question does. Often paired with a negative, which softens the question rather than reversing it.",
+        "register": "neutral",
+        "cloze": "vel"
+    },
+    {
+        "danish": "nok",
+        "english": "probably; I should think",
+        "type": "particle",
+        "icon": "cloud",
+        "example": "Han kommer nok lidt for sent.",
+        "exampleTranslation": "He'll probably be a bit late.",
+        "usage": "Hedges a claim down to a likelihood. Nothing to do with *nok* meaning \"enough\" — same word, entirely separate job.",
+        "register": "neutral",
+        "cloze": "nok"
+    },
+    {
+        "danish": "vist",
+        "english": "apparently; I gather",
+        "type": "particle",
+        "icon": "bubble.left",
+        "example": "Hun er vist rejst allerede.",
+        "exampleTranslation": "I gather she's already left.",
+        "usage": "Flags the information as second-hand or not fully certain. Useful for not over-committing to something you only half know.",
+        "register": "neutral",
+        "cloze": "vist"
+    },
+    {
+        "danish": "lige",
+        "english": "just (softening a request)",
+        "type": "particle",
+        "icon": "hand.wave",
+        "example": "Kan du lige hjælpe mig med det her?",
+        "exampleTranslation": "Could you just give me a hand with this?",
+        "usage": "Shrinks a request to something small and quick, and is close to obligatory for politeness. Dropping it makes the ask sound blunt or even like an order.",
+        "register": "casual",
+        "cloze": "lige"
+    }
+]

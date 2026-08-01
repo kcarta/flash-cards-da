@@ -1,0 +1,68 @@
+[
+    {
+        "danish": "det giver god mening",
+        "english": "that makes good sense",
+        "type": "smalltalk",
+        "icon": "checkmark.bubble",
+        "example": "Ja, det giver god mening at starte med de vigtigste.",
+        "exampleTranslation": "Yes, it makes good sense to start with the most important ones.",
+        "usage": "The default way to signal agreement with a proposal in a Danish meeting. **giver**, not *gør* — \"gør mening\" is an anglicism that will be noticed.",
+        "register": "neutral",
+        "cloze": "mening"
+    },
+    {
+        "danish": "det må du undskylde",
+        "english": "I'm sorry about that",
+        "type": "smalltalk",
+        "icon": "hand.raised",
+        "example": "Det må du undskylde — jeg havde helt glemt det.",
+        "exampleTranslation": "I'm sorry about that — I'd completely forgotten.",
+        "usage": "Warmer and more natural than a bare *undskyld* when you've caused a small inconvenience. Note the inversion: the object comes first.",
+        "register": "neutral",
+        "cloze": "undskylde"
+    },
+    {
+        "danish": "vi tager den derfra",
+        "english": "we'll take it from there",
+        "type": "smalltalk",
+        "icon": "arrow.turn.up.right",
+        "example": "Lad os se hvad kunden siger, så tager vi den derfra.",
+        "exampleTranslation": "Let's see what the client says, then we'll take it from there.",
+        "usage": "Closes a discussion without committing to anything. Very common at the end of a meeting.",
+        "register": "neutral",
+        "cloze": "derfra"
+    },
+    {
+        "danish": "det er helt i orden",
+        "english": "that's completely fine",
+        "type": "smalltalk",
+        "icon": "hand.thumbsup",
+        "example": "Det er helt i orden, tag den tid du skal bruge.",
+        "exampleTranslation": "That's completely fine, take the time you need.",
+        "usage": "Waves away an apology or a delay. Softer than *det er fint*, which can read as clipped.",
+        "register": "casual",
+        "cloze": "orden"
+    },
+    {
+        "danish": "jeg vender tilbage",
+        "english": "I'll get back to you",
+        "type": "smalltalk",
+        "icon": "arrow.uturn.left",
+        "example": "Jeg vender tilbage, når jeg har tjekket kalenderen.",
+        "exampleTranslation": "I'll get back to you once I've checked the calendar.",
+        "usage": "Standard office closing. No preposition and no object — *jeg vender tilbage til dig* is possible but heavier.",
+        "register": "formal",
+        "cloze": "tilbage"
+    },
+    {
+        "danish": "skal vi lige vende det?",
+        "english": "shall we talk it over briefly?",
+        "type": "smalltalk",
+        "icon": "arrow.2.squarepath",
+        "example": "Skal vi lige vende det på fredag?",
+        "exampleTranslation": "Shall we run through it on Friday?",
+        "usage": "*Vende* here means to turn something over between you — a short informal discussion, not a formal meeting. The **lige** is what makes it sound small and easy to say yes to.",
+        "register": "casual",
+        "cloze": "vende"
+    }
+]
