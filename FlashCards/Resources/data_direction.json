@@ -1,0 +1,134 @@
+[
+    {
+        "danish": "op / oppe",
+        "english": "up (movement) / up there (position)",
+        "type": "direction",
+        "icon": "arrow.up",
+        "example": "Jeg går op på loftet, hvor kufferten står oppe i hjørnet.",
+        "exampleTranslation": "I'm going up to the attic, where the suitcase is up in the corner.",
+        "usage": "Bare form for the movement, **-e** form for where something already is. Danish keeps this apart everywhere; English collapses both into \"up\".",
+        "register": "neutral",
+        "cloze": "op"
+    },
+    {
+        "danish": "ud / ude",
+        "english": "out (movement) / outside (position)",
+        "type": "direction",
+        "icon": "arrow.up.forward",
+        "example": "Han gik ud, og nu er han ude i haven.",
+        "exampleTranslation": "He went out, and now he's out in the garden.",
+        "usage": "*Gå ud* is leaving; *være ude* is being outside. Using the wrong one is grammatical but instantly foreign.",
+        "register": "neutral",
+        "cloze": "ud"
+    },
+    {
+        "danish": "ind / inde",
+        "english": "in (movement) / inside (position)",
+        "type": "direction",
+        "icon": "arrow.down.left",
+        "example": "Kom ind — de andre sidder allerede inde i stuen.",
+        "exampleTranslation": "Come in — the others are already sitting in the living room.",
+        "usage": "Verbs of motion take *ind*; verbs of location take *inde*. *Sidde*, *stå* and *ligge* count as location.",
+        "register": "neutral",
+        "cloze": "ind"
+    },
+    {
+        "danish": "ned / nede",
+        "english": "down (movement) / down there (position)",
+        "type": "direction",
+        "icon": "arrow.down",
+        "example": "Jeg løber ned i kælderen; cyklen står nede ved trappen.",
+        "exampleTranslation": "I'm running down to the basement; the bike is down by the stairs.",
+        "usage": "Danes also use *nede* for places felt to be south or nearby — *nede i Netto*, *nede i Tyskland*.",
+        "register": "neutral",
+        "cloze": "ned"
+    },
+    {
+        "danish": "hjem / hjemme",
+        "english": "home (movement) / at home (position)",
+        "type": "direction",
+        "icon": "house",
+        "example": "Jeg tager hjem nu; i morgen bliver jeg hjemme.",
+        "exampleTranslation": "I'm going home now; tomorrow I'm staying at home.",
+        "usage": "The pair English speakers get wrong most often, because \"home\" covers both. *Jeg er hjem* is simply ungrammatical.",
+        "register": "neutral",
+        "cloze": "hjem"
+    },
+    {
+        "danish": "hen / henne",
+        "english": "over (movement) / over there (position)",
+        "type": "direction",
+        "icon": "arrow.right",
+        "example": "Gå hen til skranken — den ligger henne til højre.",
+        "exampleTranslation": "Go over to the counter — it's over there on the right.",
+        "usage": "*Hen* has no real English equivalent; it marks horizontal movement to a point within view. Very high frequency.",
+        "register": "neutral",
+        "cloze": "hen"
+    },
+    {
+        "danish": "over / ovre",
+        "english": "across (movement) / over there (position)",
+        "type": "direction",
+        "icon": "arrow.left.and.right",
+        "example": "Vi går over til naboen; de sidder ovre i haven.",
+        "exampleTranslation": "We're going over to the neighbour's; they're sitting over in the garden.",
+        "usage": "*Ovre* is also how Danes locate the other side of a water crossing — *ovre i Jylland*, *ovre på Fyn*.",
+        "register": "neutral",
+        "cloze": "over"
+    },
+    {
+        "danish": "frem / fremme",
+        "english": "forward (movement) / arrived, out (position)",
+        "type": "direction",
+        "icon": "arrow.forward.to.line",
+        "example": "Kom frem med det — vi er fremme om ti minutter.",
+        "exampleTranslation": "Out with it — we'll be there in ten minutes.",
+        "usage": "*Fremme* means arrived at a destination, and also \"left out\" of a thing on a table.",
+        "register": "neutral",
+        "cloze": "frem"
+    },
+    {
+        "danish": "om / omme",
+        "english": "round (movement) / round there (position)",
+        "type": "direction",
+        "icon": "arrow.triangle.turn.up.right.circle",
+        "example": "Gå om bag huset; skuret ligger omme bagved.",
+        "exampleTranslation": "Go round behind the house; the shed is round the back.",
+        "usage": "The least obvious of the set, and the one that most reliably gives a foreign speaker away.",
+        "register": "neutral",
+        "cloze": "om"
+    },
+    {
+        "danish": "herind / herinde",
+        "english": "in here (movement) / in here (position)",
+        "type": "direction",
+        "icon": "arrow.down.right.square",
+        "example": "Kom herind — der er dejligt varmt herinde.",
+        "exampleTranslation": "Come in here — it's lovely and warm in here.",
+        "usage": "The *her-* and *der-* compounds follow the same rule: *herind/herinde*, *derop/deroppe*, *derhen/derhenne*.",
+        "register": "neutral",
+        "cloze": "herind"
+    },
+    {
+        "danish": "derop / deroppe",
+        "english": "up there (movement) / up there (position)",
+        "type": "direction",
+        "icon": "arrow.up.right.square",
+        "example": "Vil du derop? Der er flot udsigt deroppe.",
+        "exampleTranslation": "Do you want to go up there? There's a great view up there.",
+        "usage": "One English phrase, two Danish words. The question of movement never goes away.",
+        "register": "neutral",
+        "cloze": "derop"
+    },
+    {
+        "danish": "ovenpå / nedenunder",
+        "english": "upstairs / downstairs",
+        "type": "direction",
+        "icon": "square.stack.3d.up",
+        "example": "Vi bor ovenpå, og de bor nedenunder.",
+        "exampleTranslation": "We live upstairs and they live downstairs.",
+        "usage": "Both are positions only. *Ovenpå* also means \"on top of things\" — *han er ovenpå igen* after illness or setback.",
+        "register": "neutral",
+        "cloze": "ovenpå"
+    }
+]

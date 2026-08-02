@@ -6,7 +6,7 @@
         "icon": "person.2",
         "example": "Nogle af dem kom, men der var ikke nogen fra ledelsen.",
         "exampleTranslation": "Some of them came, but there wasn't anyone from management.",
-        "usage": "**nogle** = \"some\", a subset of a plural. **nogen** = \"any / anyone / anybody\", and it's what you use in negatives and questions. Danes get this wrong in writing constantly; in speech both are said *noen*, which is why it stays slippery.",
+        "usage": "**nogle** = \"some\", a subset of a plural. **nogen** = \"any / anyone\", and it's what you use in negatives and questions. In speech both are said *noen*, which is why it stays slippery.",
         "register": "written",
         "cloze": "Nogle"
     },
@@ -17,7 +17,7 @@
         "icon": "arrow.up.arrow.down",
         "example": "Læg bogen på bordet, så den ligger klar til i morgen.",
         "exampleTranslation": "Put the book on the table so it's lying ready for tomorrow.",
-        "usage": "**ligge** is the state and takes no object — *bogen ligger der*. **lægge** is the act of placing and always takes one — *jeg lægger bogen der*. Same split as English lie/lay, which English speakers also routinely muddle.",
+        "usage": "**ligge** is the state and takes no object. **lægge** is the act of placing and always takes one. Same split as English lie/lay, which English speakers also muddle.",
         "register": "neutral",
         "cloze": "Læg"
     },
@@ -28,7 +28,7 @@
         "icon": "questionmark.diamond",
         "example": "Jeg ved ikke, om han kommer, hvis det regner.",
         "exampleTranslation": "I don't know whether he's coming if it rains.",
-        "usage": "**hvis** states a condition. **om** introduces an indirect yes/no question — wherever English could say \"whether\", Danish must use *om*. English \"if\" covers both, which is exactly why this one slips.",
+        "usage": "**hvis** states a condition. **om** introduces an indirect yes/no question — wherever English could say \"whether\", Danish must use *om*.",
         "register": "neutral",
         "cloze": "om"
     },
@@ -39,7 +39,7 @@
         "icon": "arrow.left.arrow.right",
         "example": "Peter kørte i sin bil, ikke i hans.",
         "exampleTranslation": "Peter drove his own car, not the other man's.",
-        "usage": "**sin/sit/sine** point back to the subject of the same clause; **hans/hendes** point at someone else. The example says Peter drove *his own* car rather than another man's — swap them and you change who owns the car.",
+        "usage": "**sin/sit/sine** point back to the subject of the same clause; **hans/hendes** point at someone else. Swap them and you change who owns the car.",
         "register": "neutral",
         "cloze": "sin"
     },
@@ -50,7 +50,7 @@
         "icon": "textformat",
         "example": "Jeg prøver at nå det, og så ringer jeg.",
         "exampleTranslation": "I'll try to make it, and then I'll call.",
-        "usage": "**at** stands before an infinitive; **og** joins two finite verbs. Both are said *å* in speech, so the error is purely a written one. Test by translating: \"to\" → *at*, \"and\" → *og*.",
+        "usage": "**at** stands before an infinitive; **og** joins two finite verbs. Both are said *å*, so the error is purely written. Test by translating: \"to\" → *at*, \"and\" → *og*.",
         "register": "written",
         "cloze": "at"
     },
@@ -61,8 +61,217 @@
         "icon": "exclamationmark.triangle",
         "example": "Vi kan eventuelt tage mødet på Teams.",
         "exampleTranslation": "We could always take the meeting on Teams.",
-        "usage": "A false friend: it does **not** mean \"eventually\". That's *til sidst* or *i sidste ende*. *Eventuelt* offers a fallback option — often abbreviated *evt.* in writing.",
+        "usage": "A false friend: it does **not** mean \"eventually\". That's *til sidst* or *med tiden*. *Eventuelt* offers a fallback — often abbreviated *evt.*",
         "register": "neutral",
         "cloze": "eventuelt"
+    },
+    {
+        "danish": "vist / vidst",
+        "english": "apparently (particle) / known (past participle)",
+        "type": "pair",
+        "icon": "questionmark.circle",
+        "example": "Han har vist ikke vidst det.",
+        "exampleTranslation": "Apparently he didn't know.",
+        "usage": "**vist** is the hedging particle; **vidst** is the perfect participle of *vide*. Homophones, so again a writing-only problem — and one Danes get wrong constantly.",
+        "register": "written",
+        "cloze": "vist"
+    },
+    {
+        "danish": "synes / tror / mener",
+        "english": "think (impression) / believe (guess) / hold the view",
+        "type": "pair",
+        "icon": "brain.head.profile",
+        "example": "Jeg synes, filmen var god, men jeg tror ikke, den vinder.",
+        "exampleTranslation": "I think the film was good, but I don't believe it'll win.",
+        "usage": "**synes** = subjective impression, and only ever about something you've experienced. **tror** = belief about a matter of fact. **mener** = a considered position you'd defend. English \"think\" covers all three.",
+        "register": "neutral",
+        "cloze": "synes"
+    },
+    {
+        "danish": "kende / vide",
+        "english": "to know (a person or thing) / to know (a fact)",
+        "type": "pair",
+        "icon": "person.crop.circle.badge.questionmark",
+        "example": "Jeg kender ham, men jeg ved ikke, hvor han bor.",
+        "exampleTranslation": "I know him, but I don't know where he lives.",
+        "usage": "**kende** takes a noun object — a person, a city, a song. **vide** takes a fact or a clause. Like French connaître/savoir.",
+        "register": "neutral",
+        "cloze": "kender"
+    },
+    {
+        "danish": "lave / gøre",
+        "english": "to do, make / to do (an act)",
+        "type": "pair",
+        "icon": "hammer",
+        "example": "Hvad laver du? Jeg gør rent.",
+        "exampleTranslation": "What are you doing? I'm cleaning.",
+        "usage": "**lave** is the everyday \"do/make\" of activity. **gøre** appears in fixed expressions — *gøre rent*, *gøre klar*, *gøre noget godt* — and where an abstract act is meant.",
+        "register": "neutral",
+        "cloze": "laver"
+    },
+    {
+        "danish": "gå / køre",
+        "english": "to walk / to go by vehicle",
+        "type": "pair",
+        "icon": "figure.walk",
+        "example": "Jeg går på arbejde, men jeg kører til København.",
+        "exampleTranslation": "I walk to work, but I drive to Copenhagen.",
+        "usage": "**gå** means on foot, strictly. Saying *jeg går til Aarhus* claims a two-day hike. English \"go\" is neutral about the means; Danish is not.",
+        "register": "neutral",
+        "cloze": "går"
+    },
+    {
+        "danish": "spørge / bede",
+        "english": "to ask (a question) / to ask (for something)",
+        "type": "pair",
+        "icon": "hand.raised",
+        "example": "Han spurgte om vej og bad om hjælp.",
+        "exampleTranslation": "He asked for directions and asked for help.",
+        "usage": "**spørge om** seeks information; **bede om** requests a thing or an action. English \"ask\" hides the distinction entirely.",
+        "register": "neutral",
+        "cloze": "spurgte"
+    },
+    {
+        "danish": "først",
+        "english": "not until; only then",
+        "type": "pair",
+        "icon": "clock.badge.exclamationmark",
+        "example": "Han kom først i går.",
+        "exampleTranslation": "He didn't arrive until yesterday.",
+        "usage": "A genuine trap: this does not mean \"he came first\". With a time expression, *først* means \"not before\". Real ordinal \"first\" needs *som den første*.",
+        "register": "neutral",
+        "cloze": "først"
+    },
+    {
+        "danish": "behøve / bruge",
+        "english": "to need / to use",
+        "type": "pair",
+        "icon": "wrench.and.screwdriver",
+        "example": "Du behøver ikke bruge den.",
+        "exampleTranslation": "You don't need to use it.",
+        "usage": "**behøve** is need; **bruge** is use — but *bruge* also means \"to take (time)\" and, colloquially, \"to need\": *jeg skal bruge en hammer*.",
+        "register": "neutral",
+        "cloze": "behøver"
+    },
+    {
+        "danish": "hel / helt",
+        "english": "whole (adjective) / completely (adverb)",
+        "type": "pair",
+        "icon": "circle.lefthalf.filled",
+        "example": "En hel dag, og det var helt fint.",
+        "exampleTranslation": "A whole day, and it was completely fine.",
+        "usage": "**hel** modifies a noun and inflects with it; **helt** modifies an adjective or adverb and doesn't.",
+        "register": "written",
+        "cloze": "hel"
+    },
+    {
+        "danish": "der / som",
+        "english": "who, which (subject) / who, which, that (subject or object)",
+        "type": "pair",
+        "icon": "link",
+        "example": "Manden, der ringede, er den, som jeg mødte.",
+        "exampleTranslation": "The man who called is the one I met.",
+        "usage": "**der** can only be the subject of its relative clause. **som** works as subject or object — so when in doubt, *som* is the safer choice.",
+        "register": "written",
+        "cloze": "der"
+    },
+    {
+        "danish": "dets / dens",
+        "english": "its (neuter) / its (common gender)",
+        "type": "pair",
+        "icon": "n.square",
+        "example": "Huset og dets have; bilen og dens motor.",
+        "exampleTranslation": "The house and its garden; the car and its engine.",
+        "usage": "The possessive agrees with the gender of the *possessor*, not the thing possessed — the opposite instinct to most of Danish agreement.",
+        "register": "written",
+        "cloze": "dets"
+    },
+    {
+        "danish": "mange / meget",
+        "english": "many (countable) / much (uncountable)",
+        "type": "pair",
+        "icon": "number",
+        "example": "Mange mennesker, men ikke meget tid.",
+        "exampleTranslation": "Many people, but not much time.",
+        "usage": "The same count/mass split as English many/much — but Danish enforces it in places where English has quietly given up.",
+        "register": "neutral",
+        "cloze": "Mange"
+    },
+    {
+        "danish": "færre / mindre",
+        "english": "fewer / less",
+        "type": "pair",
+        "icon": "minus.circle",
+        "example": "Færre fejl giver mindre besvær.",
+        "exampleTranslation": "Fewer errors mean less trouble.",
+        "usage": "**færre** counts, **mindre** measures — and unlike in English, using *mindre* with a plural noun is still felt as wrong.",
+        "register": "written",
+        "cloze": "Færre"
+    },
+    {
+        "danish": "lidt / få",
+        "english": "a little / a few",
+        "type": "pair",
+        "icon": "circle.grid.2x1",
+        "example": "Lidt tid og få venner.",
+        "exampleTranslation": "A little time and a few friends.",
+        "usage": "The positive counterparts of *mindre* and *færre*, and they follow the same mass/count split.",
+        "register": "neutral",
+        "cloze": "Lidt"
+    },
+    {
+        "danish": "begge / både",
+        "english": "both (pronoun) / both … and (conjunction)",
+        "type": "pair",
+        "icon": "square.on.square",
+        "example": "Begge dele — både kaffe og te.",
+        "exampleTranslation": "Both — both coffee and tea.",
+        "usage": "**begge** stands for two things already known. **både** must be followed by *og*. They are not interchangeable in either direction.",
+        "register": "neutral",
+        "cloze": "Begge"
+    },
+    {
+        "danish": "sidst / seneste",
+        "english": "last (final) / latest (most recent)",
+        "type": "pair",
+        "icon": "clock.arrow.circlepath",
+        "example": "Den seneste udgave er ikke den sidste.",
+        "exampleTranslation": "The latest edition isn't the last one.",
+        "usage": "**seneste** means most recent so far; **sidste** means final, with nothing after it. English \"last\" is ambiguous between the two.",
+        "register": "neutral",
+        "cloze": "seneste"
+    },
+    {
+        "danish": "anden / andet / andre",
+        "english": "other, second — the three forms",
+        "type": "pair",
+        "icon": "2.square",
+        "example": "En anden dag, et andet sted, andre mennesker.",
+        "exampleTranslation": "Another day, another place, other people.",
+        "usage": "Common gender, neuter, plural. Also means \"second\" — *den anden marts*. The neuter *andet* is the one most often dropped by mistake.",
+        "register": "written",
+        "cloze": "anden"
+    },
+    {
+        "danish": "undskyld / beklager",
+        "english": "sorry (apology) / I regret (formal)",
+        "type": "pair",
+        "icon": "hand.raised.slash",
+        "example": "Undskyld — jeg beklager forsinkelsen.",
+        "exampleTranslation": "Sorry — I apologise for the delay.",
+        "usage": "**undskyld** is personal and immediate. **beklager** is institutional and cooler — what a company writes, and what you say when you're not really taking blame.",
+        "register": "neutral",
+        "cloze": "beklager"
+    },
+    {
+        "danish": "ved / hos",
+        "english": "at, by (a thing) / at (a person's place)",
+        "type": "pair",
+        "icon": "mappin.and.ellipse",
+        "example": "Jeg var hos lægen og sad ved bordet.",
+        "exampleTranslation": "I was at the doctor's and sat at the table.",
+        "usage": "**hos** takes people and their premises — *hos lægen*, *hos Anne*, *hos os*. **ved** takes objects and locations. English \"at\" covers both.",
+        "register": "neutral",
+        "cloze": "hos"
     }
 ]

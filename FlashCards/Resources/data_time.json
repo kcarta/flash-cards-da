@@ -1,0 +1,211 @@
+[
+    {
+        "danish": "i fredags",
+        "english": "last Friday",
+        "type": "time",
+        "icon": "arrow.uturn.backward.circle",
+        "example": "Vi mødtes i fredags.",
+        "exampleTranslation": "We met last Friday.",
+        "usage": "The **-s** ending is what makes it past. Every weekday takes it: *i mandags*, *i tirsdags*, *i lørdags*.",
+        "register": "neutral",
+        "cloze": "fredags"
+    },
+    {
+        "danish": "på fredag",
+        "english": "this coming Friday",
+        "type": "time",
+        "icon": "arrow.forward.circle",
+        "example": "Vi ses på fredag.",
+        "exampleTranslation": "See you on Friday.",
+        "usage": "No *-s*, and **på** rather than *i*. The minimal pair with *i fredags* is one letter and a preposition, and gets the week wrong in either direction.",
+        "register": "neutral",
+        "cloze": "fredag"
+    },
+    {
+        "danish": "om fredagen",
+        "english": "on Fridays (every week)",
+        "type": "time",
+        "icon": "repeat",
+        "example": "Om fredagen har vi altid møde.",
+        "exampleTranslation": "On Fridays we always have a meeting.",
+        "usage": "**om** + definite form is the habitual. Three prepositions, three different weeks — this is the set worth drilling cold.",
+        "register": "neutral",
+        "cloze": "fredagen"
+    },
+    {
+        "danish": "i morges",
+        "english": "this morning (already past)",
+        "type": "time",
+        "icon": "sunrise",
+        "example": "Jeg løb en tur i morges.",
+        "exampleTranslation": "I went for a run this morning.",
+        "usage": "Same *-s* rule as *i fredags*. Only usable later the same day — by evening it's still *i morges*.",
+        "register": "neutral",
+        "cloze": "morges"
+    },
+    {
+        "danish": "i morgen tidlig",
+        "english": "tomorrow morning",
+        "type": "time",
+        "icon": "sunrise.fill",
+        "example": "Vi starter i morgen tidlig.",
+        "exampleTranslation": "We're starting tomorrow morning.",
+        "usage": "*I morgen* alone is tomorrow; the *tidlig* narrows it to the morning. Don't let *i morges* and *i morgen* blur.",
+        "register": "neutral",
+        "cloze": "tidlig"
+    },
+    {
+        "danish": "i aftes",
+        "english": "last night; yesterday evening",
+        "type": "time",
+        "icon": "moon",
+        "example": "Filmen i aftes var god.",
+        "exampleTranslation": "The film last night was good.",
+        "usage": "Past, by the *-s*. Contrast *i aften*, which is tonight and still to come.",
+        "register": "neutral",
+        "cloze": "aftes"
+    },
+    {
+        "danish": "i aften",
+        "english": "this evening; tonight",
+        "type": "time",
+        "icon": "moon.stars",
+        "example": "Hvad laver du i aften?",
+        "exampleTranslation": "What are you doing tonight?",
+        "usage": "No *-s*, so it points forward. The pair *i aften* / *i aftes* is the same trap as *på fredag* / *i fredags*.",
+        "register": "neutral",
+        "cloze": "aften"
+    },
+    {
+        "danish": "om lidt",
+        "english": "in a moment; shortly",
+        "type": "time",
+        "icon": "hourglass",
+        "example": "Jeg kommer om lidt.",
+        "exampleTranslation": "I'll be there in a moment.",
+        "usage": "Minutes, not hours. *Lige om lidt* tightens it to \"any second now\".",
+        "register": "casual",
+        "cloze": "lidt"
+    },
+    {
+        "danish": "for lidt siden",
+        "english": "a little while ago",
+        "type": "time",
+        "icon": "clock.arrow.circlepath",
+        "example": "Hun gik for lidt siden.",
+        "exampleTranslation": "She left a little while ago.",
+        "usage": "The mirror image of *om lidt*. The frame is **for** … **siden** for any past interval: *for tre år siden*.",
+        "register": "neutral",
+        "cloze": "siden"
+    },
+    {
+        "danish": "om en uges tid",
+        "english": "in about a week",
+        "type": "time",
+        "icon": "calendar.badge.clock",
+        "example": "Jeg er tilbage om en uges tid.",
+        "exampleTranslation": "I'll be back in a week or so.",
+        "usage": "Adding *tid* makes any interval approximate — *en måneds tid*, *en times tid*. A neat hedge with no English equivalent.",
+        "register": "neutral",
+        "cloze": "uges"
+    },
+    {
+        "danish": "til daglig",
+        "english": "normally; in everyday life",
+        "type": "time",
+        "icon": "house",
+        "example": "Til daglig arbejder jeg hjemmefra.",
+        "exampleTranslation": "Normally I work from home.",
+        "usage": "Sets up a contrast with the exceptional case that's about to follow.",
+        "register": "neutral",
+        "cloze": "daglig"
+    },
+    {
+        "danish": "for tiden",
+        "english": "at the moment; currently",
+        "type": "time",
+        "icon": "clock",
+        "example": "Vi har meget travlt for tiden.",
+        "exampleTranslation": "We're very busy at the moment.",
+        "usage": "A stretch of the present, not a single instant — that would be *lige nu*.",
+        "register": "neutral",
+        "cloze": "tiden"
+    },
+    {
+        "danish": "på det seneste",
+        "english": "lately; recently",
+        "type": "time",
+        "icon": "clock.badge.checkmark",
+        "example": "Han har været stille på det seneste.",
+        "exampleTranslation": "He's been quiet lately.",
+        "usage": "Looks back over the recent past from now. Pairs naturally with the present perfect.",
+        "register": "neutral",
+        "cloze": "seneste"
+    },
+    {
+        "danish": "i tide",
+        "english": "in time",
+        "type": "time",
+        "icon": "checkmark.circle",
+        "example": "Vi nåede det i tide.",
+        "exampleTranslation": "We made it in time.",
+        "usage": "Beating a deadline. *Til tiden* is different: on time, i.e. punctually.",
+        "register": "neutral",
+        "cloze": "tide"
+    },
+    {
+        "danish": "til tiden",
+        "english": "on time; punctually",
+        "type": "time",
+        "icon": "timer",
+        "example": "Toget kom til tiden.",
+        "exampleTranslation": "The train arrived on time.",
+        "usage": "Exactly at the appointed moment. The *i tide* / *til tiden* pair is a genuine minimal contrast.",
+        "register": "neutral",
+        "cloze": "tiden"
+    },
+    {
+        "danish": "med tiden",
+        "english": "over time; eventually",
+        "type": "time",
+        "icon": "chart.line.uptrend.xyaxis",
+        "example": "Det bliver bedre med tiden.",
+        "exampleTranslation": "It'll get better over time.",
+        "usage": "Gradual change. This — not *eventuelt* — is one of the right translations of English \"eventually\".",
+        "register": "neutral",
+        "cloze": "tiden"
+    },
+    {
+        "danish": "i forvejen",
+        "english": "beforehand; already",
+        "type": "time",
+        "icon": "bell.badge",
+        "example": "Ring i forvejen, så vi ved du kommer.",
+        "exampleTranslation": "Ring beforehand so we know you're coming.",
+        "usage": "Two senses: in advance, and \"already as things stand\" — *det er dyrt i forvejen*.",
+        "register": "neutral",
+        "cloze": "forvejen"
+    },
+    {
+        "danish": "inden længe",
+        "english": "before long",
+        "type": "time",
+        "icon": "hourglass.tophalf.filled",
+        "example": "Vi hører fra dem inden længe.",
+        "exampleTranslation": "We'll hear from them before long.",
+        "usage": "Vaguer than *om lidt* and rather more formal.",
+        "register": "formal",
+        "cloze": "længe"
+    },
+    {
+        "danish": "til sidst",
+        "english": "eventually; in the end",
+        "type": "time",
+        "icon": "flag.checkered",
+        "example": "Til sidst fandt vi ud af det.",
+        "exampleTranslation": "In the end we figured it out.",
+        "usage": "This is the word English speakers reach for *eventuelt* to express — and *eventuelt* means something else entirely.",
+        "register": "neutral",
+        "cloze": "sidst"
+    }
+]

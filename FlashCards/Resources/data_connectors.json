@@ -1,0 +1,211 @@
+[
+    {
+        "danish": "for resten",
+        "english": "by the way",
+        "type": "connector",
+        "icon": "arrow.turn.right.up",
+        "example": "For resten, har du set mailen fra Anne?",
+        "exampleTranslation": "By the way, have you seen the email from Anne?",
+        "usage": "Introduces something genuinely off-topic that just occurred to you. *I øvrigt* is its formal cousin.",
+        "register": "casual",
+        "cloze": "resten"
+    },
+    {
+        "danish": "i øvrigt",
+        "english": "incidentally; for that matter",
+        "type": "connector",
+        "icon": "text.append",
+        "example": "Jeg er i øvrigt enig i det sidste punkt.",
+        "exampleTranslation": "Incidentally, I agree with the last point.",
+        "usage": "Adds a related aside, often one that quietly strengthens your case. Slips into the middle of a sentence as easily as the front.",
+        "register": "formal",
+        "cloze": "øvrigt"
+    },
+    {
+        "danish": "sådan set",
+        "english": "in a sense; actually",
+        "type": "connector",
+        "icon": "eye.trianglebadge.exclamationmark",
+        "example": "Det er sådan set rigtigt nok.",
+        "exampleTranslation": "That's true enough, in a way.",
+        "usage": "Concedes a point while signalling a qualification is coming. Rarely stands alone — a *men* is usually close behind.",
+        "register": "casual",
+        "cloze": "set"
+    },
+    {
+        "danish": "når alt kommer til alt",
+        "english": "when all is said and done",
+        "type": "connector",
+        "icon": "sum",
+        "example": "Når alt kommer til alt betyder det ikke så meget.",
+        "exampleTranslation": "When all is said and done it doesn't matter much.",
+        "usage": "Introduces the final reckoning. Slightly weighty — good for closing an argument.",
+        "register": "neutral",
+        "cloze": "alt"
+    },
+    {
+        "danish": "på den anden side",
+        "english": "on the other hand",
+        "type": "connector",
+        "icon": "hand.raised.fill",
+        "example": "På den anden side har vi ikke tid til det.",
+        "exampleTranslation": "On the other hand, we haven't got time for it.",
+        "usage": "Triggers V2 inversion when it opens the sentence — *har vi*, not *vi har*.",
+        "register": "neutral",
+        "cloze": "anden"
+    },
+    {
+        "danish": "til gengæld",
+        "english": "on the other hand; in return",
+        "type": "connector",
+        "icon": "arrow.left.arrow.right.circle",
+        "example": "Det er dyrt, men til gengæld holder det i mange år.",
+        "exampleTranslation": "It's expensive, but on the other hand it lasts for years.",
+        "usage": "Trades a drawback against a compensating benefit. Far more common in speech than *på den anden side*.",
+        "register": "neutral",
+        "cloze": "gengæld"
+    },
+    {
+        "danish": "med andre ord",
+        "english": "in other words",
+        "type": "connector",
+        "icon": "arrow.triangle.swap",
+        "example": "Med andre ord: vi starter forfra.",
+        "exampleTranslation": "In other words: we're starting over.",
+        "usage": "Often followed by a colon and a blunt restatement. A useful way to force a conclusion into the open.",
+        "register": "neutral",
+        "cloze": "ord"
+    },
+    {
+        "danish": "i hvert fald",
+        "english": "at any rate; at least",
+        "type": "connector",
+        "icon": "checkmark.circle",
+        "example": "Jeg kommer i hvert fald.",
+        "exampleTranslation": "I'm coming, at any rate.",
+        "usage": "Extremely high frequency. Written as three words — *ihvertfald* is a common misspelling even among Danes.",
+        "register": "casual",
+        "cloze": "fald"
+    },
+    {
+        "danish": "under alle omstændigheder",
+        "english": "in any case; whatever happens",
+        "type": "connector",
+        "icon": "shield",
+        "example": "Vi skal under alle omstændigheder have svar i dag.",
+        "exampleTranslation": "We need an answer today whatever happens.",
+        "usage": "The heavy formal version of *i hvert fald*. At home in writing and official speech.",
+        "register": "formal",
+        "cloze": "omstændigheder"
+    },
+    {
+        "danish": "for så vidt",
+        "english": "in a sense; as far as that goes",
+        "type": "connector",
+        "icon": "ruler",
+        "example": "For så vidt har du ret.",
+        "exampleTranslation": "As far as that goes, you're right.",
+        "usage": "A guarded concession. Also appears as *for så vidt angår* — as regards.",
+        "register": "formal",
+        "cloze": "vidt"
+    },
+    {
+        "danish": "dels … dels",
+        "english": "partly … partly",
+        "type": "connector",
+        "icon": "chart.pie",
+        "example": "Det skyldes dels tid, dels penge.",
+        "exampleTranslation": "It's partly down to time and partly to money.",
+        "usage": "A paired construction — the second *dels* is not optional. Neat for splitting a cause in two.",
+        "register": "formal",
+        "cloze": "dels"
+    },
+    {
+        "danish": "derimod",
+        "english": "by contrast; whereas",
+        "type": "connector",
+        "icon": "arrow.left.and.right",
+        "example": "Hun var glad; han var derimod skuffet.",
+        "exampleTranslation": "She was happy; he, by contrast, was disappointed.",
+        "usage": "Sits comfortably in the middle of the clause, which is where it usually goes.",
+        "register": "formal",
+        "cloze": "derimod"
+    },
+    {
+        "danish": "nemlig",
+        "english": "you see; namely; exactly",
+        "type": "connector",
+        "icon": "lightbulb",
+        "example": "Det er nemlig hele pointen.",
+        "exampleTranslation": "That's exactly the point.",
+        "usage": "Two jobs: mid-sentence it supplies an explanation (\"you see\"); as a standalone reply it means emphatic agreement — *Nemlig!*",
+        "register": "neutral",
+        "cloze": "nemlig"
+    },
+    {
+        "danish": "dermed",
+        "english": "thereby; and so",
+        "type": "connector",
+        "icon": "arrow.right.circle",
+        "example": "Dermed er sagen afsluttet.",
+        "exampleTranslation": "The matter is thereby closed.",
+        "usage": "Draws a consequence formally. Triggers inversion at the front of a clause.",
+        "register": "formal",
+        "cloze": "Dermed"
+    },
+    {
+        "danish": "ikke desto mindre",
+        "english": "nevertheless",
+        "type": "connector",
+        "icon": "arrow.uturn.up",
+        "example": "Ikke desto mindre prøver vi igen.",
+        "exampleTranslation": "Nevertheless, we'll try again.",
+        "usage": "Formal and slightly literary. In speech Danes reach for *alligevel* instead.",
+        "register": "formal",
+        "cloze": "desto"
+    },
+    {
+        "danish": "i stedet for",
+        "english": "instead of",
+        "type": "connector",
+        "icon": "rectangle.2.swap",
+        "example": "Tag toget i stedet for bilen.",
+        "exampleTranslation": "Take the train instead of the car.",
+        "usage": "Three words. *Istedetfor* is a frequent misspelling; the noun *sted* is still doing its job in there.",
+        "register": "neutral",
+        "cloze": "stedet"
+    },
+    {
+        "danish": "hvad angår",
+        "english": "as regards; when it comes to",
+        "type": "connector",
+        "icon": "arrow.down.right.and.arrow.up.left",
+        "example": "Hvad angår budgettet, er der styr på det.",
+        "exampleTranslation": "As regards the budget, it's under control.",
+        "usage": "Fronts a topic. The main clause that follows inverts, because the phrase occupies the first slot.",
+        "register": "formal",
+        "cloze": "angår"
+    },
+    {
+        "danish": "når det er sagt",
+        "english": "that said",
+        "type": "connector",
+        "icon": "text.quote",
+        "example": "Når det er sagt, er jeg stadig i tvivl.",
+        "exampleTranslation": "That said, I'm still in doubt.",
+        "usage": "Softens the pivot from agreement to objection. Very common in measured professional disagreement.",
+        "register": "neutral",
+        "cloze": "sagt"
+    },
+    {
+        "danish": "alligevel",
+        "english": "anyway; after all; still",
+        "type": "connector",
+        "icon": "arrow.turn.down.left",
+        "example": "Han kom alligevel ikke.",
+        "exampleTranslation": "He didn't come after all.",
+        "usage": "Carries \"contrary to what was expected\". Placement shifts the meaning, so watch where you put it.",
+        "register": "casual",
+        "cloze": "alligevel"
+    }
+]

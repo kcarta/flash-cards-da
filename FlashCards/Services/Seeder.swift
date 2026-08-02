@@ -13,8 +13,10 @@ import SwiftData
 @MainActor
 enum Seeder {
     static let dataFiles = [
-        "data_idioms", "data_smalltalk", "data_collocations",
-        "data_pairs", "data_particles",
+        "data_idioms", "data_smalltalk", "data_connectors", "data_understatement",
+        "data_collocations", "data_particleverbs",
+        "data_particles", "data_intensifiers", "data_pairs",
+        "data_time", "data_direction",
     ]
 
     /// Seeds only if the store has no entries yet; an already-populated store

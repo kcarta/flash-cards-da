@@ -14,9 +14,15 @@ final class ContentTests: XCTestCase {
     private static let expectedType: [String: String] = [
         "data_idioms": "idiom",
         "data_smalltalk": "smalltalk",
+        "data_connectors": "connector",
+        "data_understatement": "understatement",
         "data_collocations": "collocation",
-        "data_pairs": "pair",
+        "data_particleverbs": "particleverb",
         "data_particles": "particle",
+        "data_intensifiers": "intensifier",
+        "data_pairs": "pair",
+        "data_time": "time",
+        "data_direction": "direction",
     ]
 
     // MARK: Structure

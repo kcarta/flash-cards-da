@@ -1,0 +1,178 @@
+[
+    {
+        "danish": "hamrende",
+        "english": "extremely (lit. hammering)",
+        "type": "intensifier",
+        "icon": "hammer",
+        "example": "Hun er hamrende dygtig.",
+        "exampleTranslation": "She's extremely good at what she does.",
+        "usage": "Pairs with positive adjectives about ability — *dygtig*, *god*, *sej*. Emphatic but not rude.",
+        "register": "casual",
+        "cloze": "hamrende"
+    },
+    {
+        "danish": "rygende",
+        "english": "piping (lit. smoking)",
+        "type": "intensifier",
+        "icon": "flame",
+        "example": "Kaffen er rygende varm.",
+        "exampleTranslation": "The coffee is piping hot.",
+        "usage": "Almost exclusively with *varm*. Also fixed in *rygende uenige* — in violent disagreement.",
+        "register": "casual",
+        "cloze": "rygende"
+    },
+    {
+        "danish": "rasende",
+        "english": "furiously; extremely",
+        "type": "intensifier",
+        "icon": "bolt",
+        "example": "Toget kørte rasende hurtigt.",
+        "exampleTranslation": "The train was going extremely fast.",
+        "usage": "With adjectives of speed and intensity. On its own it still means genuinely furious.",
+        "register": "neutral",
+        "cloze": "rasende"
+    },
+    {
+        "danish": "rivende",
+        "english": "rapidly (lit. tearing)",
+        "type": "intensifier",
+        "icon": "chart.line.uptrend.xyaxis",
+        "example": "Udviklingen går rivende stærkt.",
+        "exampleTranslation": "Things are developing at a tremendous pace.",
+        "usage": "Nearly fixed to *stærkt* and to the phrase *rivende udvikling*. Also *rivende gal* — completely wrong.",
+        "register": "neutral",
+        "cloze": "rivende"
+    },
+    {
+        "danish": "dødtræt",
+        "english": "dead tired; sick of",
+        "type": "intensifier",
+        "icon": "moon.zzz",
+        "example": "Jeg er dødtræt efter i går.",
+        "exampleTranslation": "I'm shattered after yesterday.",
+        "usage": "*Død-* as a prefix intensifies freely: *dødsyg*, *dødkedelig*, *dødsens alvorlig*. With *af* it means fed up: *dødtræt af det*.",
+        "register": "casual",
+        "cloze": "dødtræt"
+    },
+    {
+        "danish": "brandvarm",
+        "english": "scorching; red hot",
+        "type": "intensifier",
+        "icon": "thermometer.high",
+        "example": "Ovnen er brandvarm.",
+        "exampleTranslation": "The oven is scorching hot.",
+        "usage": "*Brand-* also gives *brandgod* and *brandærgerligt*. Figuratively, a *brandvarm* topic is the one everyone is talking about.",
+        "register": "casual",
+        "cloze": "brandvarm"
+    },
+    {
+        "danish": "hundekold",
+        "english": "freezing cold",
+        "type": "intensifier",
+        "icon": "snowflake",
+        "example": "Der var hundekoldt udenfor.",
+        "exampleTranslation": "It was freezing outside.",
+        "usage": "Animal prefixes intensify all over Danish: *hundeangst*, *hestestærk*, *bomstærk*.",
+        "register": "casual",
+        "cloze": "hundekoldt"
+    },
+    {
+        "danish": "splitternøgen",
+        "english": "stark naked",
+        "type": "intensifier",
+        "icon": "figure.stand",
+        "example": "Han sprang splitternøgen i vandet.",
+        "exampleTranslation": "He jumped in stark naked.",
+        "usage": "Fixed compound — *splitter* appears nowhere else. Also *splittergal*, raving mad.",
+        "register": "casual",
+        "cloze": "splitternøgen"
+    },
+    {
+        "danish": "bindegal",
+        "english": "stark raving mad",
+        "type": "intensifier",
+        "icon": "tornado",
+        "example": "Han er da helt bindegal.",
+        "exampleTranslation": "He's completely off his head.",
+        "usage": "From the days of tying up the deranged. Affectionate as often as not.",
+        "register": "casual",
+        "cloze": "bindegal"
+    },
+    {
+        "danish": "skidegodt",
+        "english": "bloody good",
+        "type": "intensifier",
+        "icon": "hand.thumbsup.fill",
+        "example": "Det var skidegodt klaret.",
+        "exampleTranslation": "That was bloody well done.",
+        "usage": "*Skide-* is mildly crude but extremely common among colleagues. Milder than its literal root suggests — but keep it out of writing.",
+        "register": "casual",
+        "cloze": "skidegodt"
+    },
+    {
+        "danish": "pissekoldt",
+        "english": "bloody freezing",
+        "type": "intensifier",
+        "icon": "wind.snow",
+        "example": "Det er pissekoldt i dag.",
+        "exampleTranslation": "It's bloody freezing today.",
+        "usage": "*Pisse-* is the strongest of the everyday intensifying prefixes. Fine among friends, wrong in front of a client.",
+        "register": "casual",
+        "cloze": "pissekoldt"
+    },
+    {
+        "danish": "temmelig",
+        "english": "rather; fairly",
+        "type": "intensifier",
+        "icon": "dial.medium",
+        "example": "Det var temmelig dyrt.",
+        "exampleTranslation": "That was rather expensive.",
+        "usage": "The safe neutral intensifier — usable in writing, and stronger than English \"fairly\" suggests.",
+        "register": "neutral",
+        "cloze": "temmelig"
+    },
+    {
+        "danish": "ganske",
+        "english": "quite; entirely",
+        "type": "intensifier",
+        "icon": "checkmark.seal",
+        "example": "Det er ganske udmærket.",
+        "exampleTranslation": "That's perfectly good.",
+        "usage": "Careful — with some adjectives it means \"entirely\" (*ganske vist*, *ganske enkelt*), not the hedging \"quite\".",
+        "register": "formal",
+        "cloze": "ganske"
+    },
+    {
+        "danish": "ualmindelig",
+        "english": "uncommonly; exceptionally",
+        "type": "intensifier",
+        "icon": "sparkle",
+        "example": "Det var ualmindelig godt gjort.",
+        "exampleTranslation": "That was exceptionally well done.",
+        "usage": "Formal register and genuine praise. Note it stays uninflected before an adverb.",
+        "register": "formal",
+        "cloze": "ualmindelig"
+    },
+    {
+        "danish": "vildt",
+        "english": "insanely; really",
+        "type": "intensifier",
+        "icon": "flame.fill",
+        "example": "Det var vildt godt.",
+        "exampleTranslation": "That was insanely good.",
+        "usage": "Younger speakers' default intensifier, now spread well beyond them. Marks you as informal rather than young.",
+        "register": "casual",
+        "cloze": "vildt"
+    },
+    {
+        "danish": "møg-",
+        "english": "utterly (negative only)",
+        "type": "intensifier",
+        "icon": "hand.thumbsdown",
+        "example": "Det er møgirriterende.",
+        "exampleTranslation": "It's incredibly annoying.",
+        "usage": "Only ever with something bad — *møgirriterende*, *møgkedeligt*, *møgvejr*. Never with a positive adjective.",
+        "register": "casual",
+        "cloze": "møgirriterende"
+    }
+]

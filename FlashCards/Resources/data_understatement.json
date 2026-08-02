@@ -1,0 +1,145 @@
+[
+    {
+        "danish": "ikke så ringe endda",
+        "english": "not bad at all — meaning: really rather good",
+        "type": "understatement",
+        "icon": "hand.thumbsup",
+        "example": "Resultatet var ikke så ringe endda.",
+        "exampleTranslation": "The result was really rather good.",
+        "usage": "Calibrate upwards. This is warm praise, not faint praise — an English speaker hearing the literal words will undercount it badly.",
+        "register": "casual",
+        "cloze": "ringe"
+    },
+    {
+        "danish": "det er ikke værst",
+        "english": "that's not bad — meaning: that's good",
+        "type": "understatement",
+        "icon": "checkmark.circle",
+        "example": "Maden her er ikke værst.",
+        "exampleTranslation": "The food here is pretty good.",
+        "usage": "Note *værst*, the superlative — literally \"not worst\". Standard positive assessment.",
+        "register": "casual",
+        "cloze": "værst"
+    },
+    {
+        "danish": "det var da meget godt",
+        "english": "that was quite good — meaning: genuinely good",
+        "type": "understatement",
+        "icon": "star",
+        "example": "Det var da meget godt skrevet.",
+        "exampleTranslation": "That was really well written.",
+        "usage": "The **da** and *meget* together read as enthusiasm in Danish, where the same words in English would read as lukewarm.",
+        "register": "casual",
+        "cloze": "meget"
+    },
+    {
+        "danish": "ikke ligefrem",
+        "english": "not exactly",
+        "type": "understatement",
+        "icon": "arrow.down.right",
+        "example": "Han er ikke ligefrem hurtig til at svare.",
+        "exampleTranslation": "He isn't exactly quick to reply.",
+        "usage": "Pointed criticism dressed as restraint. Everyone hears the real verdict.",
+        "register": "neutral",
+        "cloze": "ligefrem"
+    },
+    {
+        "danish": "det kunne have været værre",
+        "english": "it could have been worse",
+        "type": "understatement",
+        "icon": "equal.circle",
+        "example": "Vi tabte, men det kunne have været værre.",
+        "exampleTranslation": "We lost, but it could have been worse.",
+        "usage": "The standard Danish response to mild misfortune, and close to a national motto.",
+        "register": "casual",
+        "cloze": "værre"
+    },
+    {
+        "danish": "jeg er ikke uenig",
+        "english": "I don't disagree",
+        "type": "understatement",
+        "icon": "hand.raised",
+        "example": "Jeg er ikke uenig i det, du siger.",
+        "exampleTranslation": "I don't disagree with what you're saying.",
+        "usage": "Agreement with a reservation left unstated. Buys you room to change position later.",
+        "register": "neutral",
+        "cloze": "uenig"
+    },
+    {
+        "danish": "ikke helt ved siden af",
+        "english": "not far off the mark",
+        "type": "understatement",
+        "icon": "target",
+        "example": "Din vurdering er ikke helt ved siden af.",
+        "exampleTranslation": "Your assessment is pretty much right.",
+        "usage": "*Ved siden af* on its own means wrong; negating it is a grudging way of saying correct.",
+        "register": "casual",
+        "cloze": "siden"
+    },
+    {
+        "danish": "han er ikke født i går",
+        "english": "he wasn't born yesterday",
+        "type": "understatement",
+        "icon": "person.crop.circle.badge.exclamationmark",
+        "example": "Hun er ikke født i går — hun gennemskuer det.",
+        "exampleTranslation": "She wasn't born yesterday — she'll see through it.",
+        "usage": "Credits someone with more shrewdness than the other party assumed.",
+        "register": "casual",
+        "cloze": "født"
+    },
+    {
+        "danish": "det går",
+        "english": "it's going all right",
+        "type": "understatement",
+        "icon": "figure.walk",
+        "example": "Det går — jeg kan ikke klage.",
+        "exampleTranslation": "Not bad — can't complain.",
+        "usage": "The default answer to *hvordan går det?* It means anything from fine to quite good; enthusiasm would be odd.",
+        "register": "casual",
+        "cloze": "går"
+    },
+    {
+        "danish": "jeg skal ikke kunne sige",
+        "english": "I couldn't say",
+        "type": "understatement",
+        "icon": "questionmark.bubble",
+        "example": "Jeg skal ikke kunne sige, om det holder.",
+        "exampleTranslation": "I couldn't tell you whether it'll hold up.",
+        "usage": "Declines to commit without admitting ignorance. A useful hedge in a meeting.",
+        "register": "neutral",
+        "cloze": "sige"
+    },
+    {
+        "danish": "det er ikke helt tosset",
+        "english": "that's not half bad",
+        "type": "understatement",
+        "icon": "lightbulb",
+        "example": "Idéen er faktisk ikke helt tosset.",
+        "exampleTranslation": "The idea is actually pretty good.",
+        "usage": "Of an idea or suggestion. Mild surprise that it turned out to be sound.",
+        "register": "casual",
+        "cloze": "tosset"
+    },
+    {
+        "danish": "der er noget om snakken",
+        "english": "there's something in what they say",
+        "type": "understatement",
+        "icon": "bubble.left.and.bubble.right",
+        "example": "Der er nok noget om snakken.",
+        "exampleTranslation": "There's probably something in it.",
+        "usage": "Half-endorses a rumour or a reputation without vouching for it.",
+        "register": "casual",
+        "cloze": "snakken"
+    },
+    {
+        "danish": "man kan vel sige",
+        "english": "you might say; I suppose you could say",
+        "type": "understatement",
+        "icon": "text.bubble",
+        "example": "Man kan vel sige, at det gik meget godt.",
+        "exampleTranslation": "I suppose you could say it went quite well.",
+        "usage": "Distances you slightly from your own claim — modesty about a success, most often.",
+        "register": "neutral",
+        "cloze": "vel"
+    }
+]

@@ -53,10 +53,17 @@ nonisolated enum GrammarTopic: Hashable, Identifiable {
 
     // MARK: Catalog
 
-    /// The trouble categories, in browse order. This list is also the
-    /// authority on which `type` values the bundled data may use — the tests
-    /// assert the data never ships a category the catalog doesn't know.
-    static let categoryNames = ["idiom", "smalltalk", "collocation", "pair", "particle"]
+    /// The trouble categories, in browse order — grouped by the size of the
+    /// unit they're about: whole phrases, then verb patterns, then single
+    /// words, then the two systematic sets. This list is also the authority on
+    /// which `type` values the bundled data may use; the tests assert the data
+    /// never ships a category the catalog doesn't know.
+    static let categoryNames = [
+        "idiom", "smalltalk", "connector", "understatement",
+        "collocation", "particleverb",
+        "particle", "intensifier", "pair",
+        "time", "direction",
+    ]
 
     static let categories: [GrammarTopic] = categoryNames.map(GrammarTopic.category)
 
@@ -103,9 +110,15 @@ nonisolated enum GrammarTopic: Hashable, Identifiable {
         switch type {
         case "idiom": "Idioms"
         case "smalltalk": "Small Talk"
+        case "connector": "Connectors"
+        case "understatement": "Understatement"
         case "collocation": "Collocations"
-        case "pair": "Tricky Pairs"
+        case "particleverb": "Particle Verbs"
         case "particle": "Modal Particles"
+        case "intensifier": "Intensifiers"
+        case "pair": "Tricky Pairs"
+        case "time": "Time Expressions"
+        case "direction": "Direction & Place"
         default: type.capitalizedFirst + "s"
         }
     }
@@ -115,7 +128,7 @@ nonisolated enum GrammarTopic: Hashable, Identifiable {
         switch type {
         case "smalltalk": "small talk"
         case "pair": "tricky pair"
-        case "particle": "particle"
+        case "particleverb": "particle verb"
         default: type
         }
     }
@@ -124,9 +137,15 @@ nonisolated enum GrammarTopic: Hashable, Identifiable {
         switch type {
         case "idiom": "quote.bubble"
         case "smalltalk": "bubble.left.and.bubble.right"
+        case "connector": "link"
+        case "understatement": "arrow.down.right.circle"
         case "collocation": "arrow.triangle.branch"
-        case "pair": "arrow.left.arrow.right"
+        case "particleverb": "arrow.up.forward.square"
         case "particle": "sparkles"
+        case "intensifier": "bolt"
+        case "pair": "arrow.left.arrow.right"
+        case "time": "clock"
+        case "direction": "location.north.line"
         default: "questionmark.circle"
         }
     }

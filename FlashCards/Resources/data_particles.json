@@ -64,5 +64,93 @@
         "usage": "Shrinks a request to something small and quick, and is close to obligatory for politeness. Dropping it makes the ask sound blunt or even like an order.",
         "register": "casual",
         "cloze": "lige"
+    },
+    {
+        "danish": "nu",
+        "english": "actually; mind you",
+        "type": "particle",
+        "icon": "hand.raised.fingers.spread",
+        "example": "Det er nu ikke så slemt.",
+        "exampleTranslation": "It's not that bad, mind you.",
+        "usage": "Takes the edge off a contradiction — you're disagreeing, but gently. Quite distinct from *nu* meaning \"now\".",
+        "register": "casual",
+        "cloze": "nu"
+    },
+    {
+        "danish": "bare",
+        "english": "just; do go ahead",
+        "type": "particle",
+        "icon": "checkmark.circle",
+        "example": "Sig bare til, hvis du mangler noget.",
+        "exampleTranslation": "Just say the word if you need anything.",
+        "usage": "In an imperative it grants permission and removes pressure. In a wish it means \"if only\": *bare han kommer*.",
+        "register": "casual",
+        "cloze": "bare"
+    },
+    {
+        "danish": "altså",
+        "english": "well; I mean; so",
+        "type": "particle",
+        "icon": "text.bubble",
+        "example": "Altså, jeg ved det ikke helt.",
+        "exampleTranslation": "Well, I'm not entirely sure.",
+        "usage": "Buys thinking time at the start of a turn, and marks a reformulation in the middle of one. Also a genuine connector meaning \"therefore\".",
+        "register": "casual",
+        "cloze": "Altså"
+    },
+    {
+        "danish": "sgu",
+        "english": "honestly; bloody (mild oath)",
+        "type": "particle",
+        "icon": "flame",
+        "example": "Det var sgu godt gået.",
+        "exampleTranslation": "That was bloody well done.",
+        "usage": "Contracted from *så Gud hjælpe mig* and no longer felt as blasphemy, but still marks you as relaxed and informal. Never in writing to a client.",
+        "register": "casual",
+        "cloze": "sgu"
+    },
+    {
+        "danish": "dog",
+        "english": "really; do (emphatic)",
+        "type": "particle",
+        "icon": "exclamationmark.2",
+        "example": "Sikke dog noget vrøvl.",
+        "exampleTranslation": "What utter nonsense.",
+        "usage": "As a particle it intensifies an exclamation. As a connector, the same word means \"however\" — two different jobs sharing a spelling.",
+        "register": "neutral",
+        "cloze": "dog"
+    },
+    {
+        "danish": "skam",
+        "english": "certainly; I assure you",
+        "type": "particle",
+        "icon": "checkmark.seal",
+        "example": "Det kan jeg skam godt huske.",
+        "exampleTranslation": "I certainly do remember that.",
+        "usage": "Asserts against an assumption that you didn't or wouldn't. Slightly old-fashioned and rather charming.",
+        "register": "neutral",
+        "cloze": "skam"
+    },
+    {
+        "danish": "ellers",
+        "english": "otherwise; apart from that",
+        "type": "particle",
+        "icon": "arrow.branch",
+        "example": "Hvordan går det ellers?",
+        "exampleTranslation": "How are things otherwise?",
+        "usage": "In a question it broadens the topic to everything not yet covered — a small-talk workhorse.",
+        "register": "casual",
+        "cloze": "ellers"
+    },
+    {
+        "danish": "mon",
+        "english": "I wonder",
+        "type": "particle",
+        "icon": "questionmark.diamond",
+        "example": "Mon ikke det går?",
+        "exampleTranslation": "I expect it'll be fine, don't you think?",
+        "usage": "Turns a statement into speculation without a question word. *Mon ikke* is a very Danish way of expressing confident optimism.",
+        "register": "casual",
+        "cloze": "Mon"
     }
 ]
