@@ -363,17 +363,6 @@
         "cloze": "på"
     },
     {
-        "danish": "længes efter",
-        "english": "to long for",
-        "type": "collocation",
-        "icon": "heart",
-        "example": "Jeg længes efter sommer.",
-        "exampleTranslation": "I'm longing for summer.",
-        "usage": "**efter**. Stronger than *glæde sig til* — this one carries real yearning.",
-        "register": "neutral",
-        "cloze": "efter"
-    },
-    {
         "danish": "rykke for",
         "english": "to chase up; to send a reminder about",
         "type": "collocation",

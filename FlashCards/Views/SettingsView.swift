@@ -2,9 +2,8 @@ import SwiftUI
 import SwiftData
 
 /// App settings: accent color (the global theme, persisted via `@AppStorage`
-/// and applied app-wide as `.tint`), speech voice, and a destructive reset.
+/// and applied app-wide as `.tint`) and a destructive reset.
 struct SettingsView: View {
-    @Environment(TTSService.self) private var tts
     @Environment(\.modelContext) private var context
     @Environment(\.dismiss) private var dismiss
 
@@ -25,21 +24,9 @@ struct SettingsView: View {
     }
 
     private var form: some View {
-        @Bindable var tts = tts
-        return Form {
+        Form {
             Section("Accent Color") {
                 ThemeSwatches(selection: $themeRaw)
-            }
-
-            Section {
-                Picker("Voice", selection: $tts.voice) {
-                    Text("Male (Magnus)").tag(TTSService.Voice.male)
-                    Text("Female (Sara)").tag(TTSService.Voice.female)
-                }
-            } header: {
-                Text("Speech")
-            } footer: {
-                Text("Enhanced Danish voices sound markedly better. Download them in Settings → Accessibility → Spoken Content → Voices.")
             }
 
             Section("Data") {

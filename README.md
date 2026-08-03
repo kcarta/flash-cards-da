@@ -45,8 +45,9 @@ So this app is built for **activation, not learning**:
   when you'd say it
 - Cloze drill over the filtered pool — self-graded, missed cards re-queue until
   answered
-- Danish text-to-speech at natural speed, for the phrase alone or inside its
-  example sentence
+- Vocal warm-up — a short read-aloud sequence (vowel ladders, soft d, stød
+  pairs, reduction frames) for reactivating Danish articulation after days in
+  another language, ending on example sentences drawn from your own entries
 - Quick-look reference pages, not tutorials — each is a generated index of
   everything in that category (collocations grouped by the preposition they
   take), plus the odd short table for things the content can't express, like
@@ -79,4 +80,3 @@ Ideas that haven't earned their way in yet:
 - Cloze cards for idioms and phrases, not just collocations and particles
 - A "phrase of the day" widget
 - Sorting in the home view (A–Z Danish, A–Z English, category)
-- Audio recorded by an actual Dane, where the synthesised prosody falls short

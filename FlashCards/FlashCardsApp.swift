@@ -13,13 +13,11 @@ struct FlashCardsApp: App {
         }
     }()
 
-    @State private var tts = TTSService()
     @AppStorage(AppTheme.storageKey) private var themeRaw = AppTheme.blue.rawValue
 
     var body: some Scene {
         WindowGroup {
             HomeView()
-                .environment(tts)
                 .tint(AppTheme.resolve(themeRaw).color)
                 .task { Seeder.seedIfNeeded(modelContainer.mainContext) }
         }

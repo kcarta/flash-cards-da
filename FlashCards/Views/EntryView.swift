@@ -14,7 +14,6 @@ struct EntryView: View {
     let mode: SessionMode
 
     @Environment(\.modelContext) private var context
-    @Environment(TTSService.self) private var tts
     @State private var entries: [Entry]
     @State private var index = 0
     @State private var isFlipped = false
@@ -43,10 +42,6 @@ struct EntryView: View {
             }
         }
         .frame(maxWidth: .infinity, maxHeight: .infinity)
-        // Bottom-pinned bar: thumb-reachable during card sessions.
-        .safeAreaInset(edge: .bottom) {
-            if let current { controlBar(current) }
-        }
         .sensoryFeedback(trigger: markToken) { _, _ in
             lastKnown ? .success : .impact(weight: .light)
         }
@@ -104,41 +99,6 @@ struct EntryView: View {
             drag = .zero
             index = 0
         }
-    }
-
-    /// Speak controls for the current entry. Owned by the screen (not the card)
-    /// so the glass buttons stay out of the card's 3D flip. Two buttons where
-    /// there's an example: the phrase on its own, and the phrase *in* the
-    /// sentence — hearing the formulation land in real prosody is a large part
-    /// of what makes it come back later. Neither is gated on the flip: the
-    /// front is Danish, so nothing here can give away an answer.
-    private func controlBar(_ entry: Entry) -> some View {
-        HStack(spacing: 24) {
-            Button {
-                tts.speak(entry.danish)
-            } label: {
-                Image(systemName: "speaker.wave.2.fill")
-                    .font(.title2)
-            }
-            .buttonStyle(.glass)
-            .buttonBorderShape(.circle)
-            .controlSize(.large)
-            .accessibilityLabel("Speak phrase")
-
-            if !entry.example.isEmpty {
-                Button {
-                    tts.speak(entry.example)
-                } label: {
-                    Image(systemName: "text.bubble.fill")
-                        .font(.title2)
-                }
-                .buttonStyle(.glass)
-                .buttonBorderShape(.circle)
-                .controlSize(.large)
-                .accessibilityLabel("Speak example sentence")
-            }
-        }
-        .padding(.bottom, 8)
     }
 
     private func cardStack(_ entry: Entry) -> some View {

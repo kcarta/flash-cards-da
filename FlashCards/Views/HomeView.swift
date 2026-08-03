@@ -12,7 +12,6 @@ import SwiftData
 /// fights the list's content/hit-testing. Revisit once Apple fixes the FB.
 struct HomeView: View {
     @Environment(\.modelContext) private var context
-    @Environment(TTSService.self) private var tts
     @Query private var entries: [Entry]
 
     @State private var path: [Destination] = []
@@ -60,13 +59,6 @@ struct HomeView: View {
                     }
                     .tint(entry.isKnown ? .gray : .green)
                 }
-                .swipeActions(edge: .trailing) {
-                    Button {
-                        tts.speak(entry.danish)
-                    } label: {
-                        Label("Speak", systemImage: "speaker.wave.2.fill")
-                    }
-                }
             }
             .overlay {
                 if filtered.isEmpty {
@@ -102,6 +94,8 @@ struct HomeView: View {
                     EntryView(entries: list, mode: mode)
                 case .drill(let list):
                     DrillView(pool: list)
+                case .warmup(let list):
+                    WarmupView(pool: list)
                 case .grammarHome:
                     GrammarHomeView()
                 case .grammarGuide(let topic):
@@ -145,8 +139,11 @@ struct HomeView: View {
                 Button("Cards") { path.append(.session(filtered, .ordered)) }
                 Button("Shuffled Cards") { path.append(.session(filtered, .shuffled)) }
                 Button("Cloze Drill") { path.append(.drill(filtered)) }
+                // Deliberately `entries`, not `filtered`: the warm-up is
+                // articulation work, so the list filters have no bearing on it.
+                Button("Warm-up") { path.append(.warmup(entries)) }
             } message: {
-                Text("Cards show the Danish first. The drill blanks one word out of a phrase for you to fill in.")
+                Text("Cards show the Danish first. The drill blanks one word out of a phrase for you to fill in. The warm-up is a short read-aloud sequence for getting your Danish voice going.")
             }
             // Top-up rather than one-shot: on first launch this view can appear
             // before the seed saves, and the content sync can ship new
@@ -165,6 +162,7 @@ enum Destination: Hashable {
     case detail(Entry)
     case session([Entry], SessionMode)
     case drill([Entry])
+    case warmup([Entry])
     case grammarHome
     case grammarGuide(GrammarTopic)
 }

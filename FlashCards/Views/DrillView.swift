@@ -12,7 +12,6 @@ import SwiftUI
 struct DrillView: View {
     let pool: [Entry]
 
-    @Environment(TTSService.self) private var tts
     @State private var cards: [DrillGenerator.Card]
     @State private var index = 0
     @State private var isFlipped = false
@@ -53,9 +52,6 @@ struct DrillView: View {
             }
         }
         .frame(maxWidth: .infinity, maxHeight: .infinity)
-        .safeAreaInset(edge: .bottom) {
-            if let current { controlBar(current) }
-        }
         .sensoryFeedback(trigger: advanceToken) { _, _ in
             lastGotIt ? .success : .impact(weight: .light)
         }
@@ -75,25 +71,6 @@ struct DrillView: View {
         .sheet(item: $guideTarget) { target in
             GrammarRulesSheet(topic: target.link.topic, scrollTo: target.link.heading)
         }
-    }
-
-    /// Speak control for the drill answer — kept out of the card's flip, same
-    /// rule as `EntryView`. Disabled until the reveal: hearing the full phrase
-    /// would hand over the missing word.
-    private func controlBar(_ card: DrillGenerator.Card) -> some View {
-        Button {
-            tts.speak(card.solution)
-        } label: {
-            Image(systemName: "speaker.wave.2.fill")
-                .font(.title2)
-        }
-        .buttonStyle(.glass)
-        .buttonBorderShape(.circle)
-        .controlSize(.large)
-        .accessibilityLabel("Speak the full phrase")
-        .disabled(!isFlipped)
-        .animation(.default, value: isFlipped)
-        .padding(.bottom, 8)
     }
 
     private var drillComplete: some View {

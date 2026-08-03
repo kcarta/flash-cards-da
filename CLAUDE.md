@@ -33,9 +33,9 @@ xcodebuild test -scheme FlashCards -destination 'platform=iOS Simulator,name=iPh
 
 Sources live under `FlashCards/` (a **synchronized file group** — see gotchas):
 
-- `FlashCardsApp.swift` — entry; builds the SwiftData `ModelContainer`, injects
-  `TTSService` via `.environment`, applies the theme `.tint`, seeds on launch,
-  shows `HomeView`. No platform fork — there is only one platform.
+- `FlashCardsApp.swift` — entry; builds the SwiftData `ModelContainer`,
+  applies the theme `.tint`, seeds on launch, shows `HomeView`. No platform
+  fork — there is only one platform.
 - `Models/Entry.swift` — the single `@Model`. One Danish formulation plus its
   gloss, example, literal gloss, usage note, register, and `cloze` token.
   Optional prose fields are `""`, never `nil`. `Entry.sample` for previews.
@@ -47,16 +47,16 @@ Sources live under `FlashCards/` (a **synchronized file group** — see gotchas)
   display names, short names, and icons, and is the authority on which `type`
   values the data may use. `GuideLink` lives here.
 - `Services/Seeder.swift` — loads the bundled JSON into SwiftData.
-- `Services/TTSService.swift` — `@MainActor @Observable` wrapper over
-  `AVSpeechSynthesizer`, da-DK, at the *system default* rate.
 - `Views/` — `HomeView` (root: list/search/filter/sessions), `EntryRow`,
   `EntryView` (card session), `EntryCardView`, `DrillView` (cloze drill +
-  its private card), `FilterView`, `GrammarHomeView` (browsable reference
+  its private card), `WarmupView` (vocal warm-up + its private card),
+  `FilterView`, `GrammarHomeView` (browsable reference
   index), `GrammarGuideView` (page rendering: `MarkdownBlock` parser, heading
   scroll targets, the generated `CategoryIndex`, pipe tables as aligned grids),
   `GrammarRulesSheet`, `SettingsView`.
 - `Helpers/` — `EntrySearch` (search filter + relevance ranking),
-  `DrillGenerator` (cloze cards), `InlineMarkdown` (shared inline-markdown
+  `DrillGenerator` (cloze cards), `WarmupScript` (warm-up stages + sampler),
+  `InlineMarkdown` (shared inline-markdown
   `Text`), `SymbolHelper` (SF Symbol fallback), `AppTheme` (accent palette).
 - `Resources/` — `data_*.json` content + `grammar_rules/*.md` reference pages
   (per-category `<type>.md`, **optional**, and cross-cutting `concept_*.md`).
@@ -82,11 +82,12 @@ Inherited from the Russian app's Liquid Glass modernization (HIG + WWDC 2026):
 
 - **Liquid Glass is for controls, never content.** The card is content: solid
   theme-gradient front / `.regularMaterial` back, no `.glassEffect`. Transient
-  controls (speak) use `.buttonStyle(.glass)` + `.buttonBorderShape(.circle)`.
+  controls use `.buttonStyle(.glass)` + `.buttonBorderShape(.circle)`.
 - **Never place a glass button inside the card's `rotation3DEffect`** — the flip
   feeds NaN geometry into the glass layer and crashes (`CALayerInvalidGeometry`).
-  That's why `EntryView`/`DrillView` own the speak bar
-  (`.safeAreaInset(edge: .bottom)`) and the card has only tap + swipe.
+  Any per-card control belongs to the owning screen (e.g. a
+  `.safeAreaInset(edge: .bottom)` bar, as the since-removed speak bar was);
+  the card itself has only tap + swipe.
 - **Color comes from the theme, never hardcoded.** `AppTheme` (8 saturated
   colors, all legible under white text) is persisted via
   `@AppStorage(AppTheme.storageKey)` and applied as `.tint` at the app root.
@@ -177,6 +178,20 @@ Settled decisions — don't re-propose these:
 - **The cloze drill is the only retrieval exercise.** It stays inside Danish by
   construction. No typed- or spoken-answer checking; self-graded, tap to reveal,
   missed cards re-queue within the session. Session state only, never persisted.
+- **The warm-up is articulation, not retrieval** (shipped 2026-08). Four fixed
+  stages — vowel ladders, soft d, stød minimal pairs, reduction frames — then
+  five example sentences sampled from the store to read aloud, so it ends
+  inside the app's own formulations. Nothing is answered, graded, or
+  persisted: no flip, no swipe, tap to advance. Three consequences worth
+  keeping straight:
+  - It draws on the **whole store, not the filtered pool** — the inverse of
+    the drill's rule, because filters shape *what to practise* and this
+    practises the mouth, not the material.
+  - Its static content lives in `WarmupScript.swift`, **not** `data_*.json`:
+    fixed pedagogy, no user state, nothing for the content sync to deliver.
+  - Card lines are grouped so a wrap can't split a contrast — one stød pair
+    per line, one vowel series per line. Packing several onto a line looks
+    tidier until it breaks *between* the halves of a pair.
 - **Drills draw from the caller's filtered pool, not from `isKnown` entries.**
   (This inverts the Russian app's rule, where drilling declensions of unmet
   words was pointless. Here every entry is answerable on sight, so gating on
@@ -186,7 +201,10 @@ Settled decisions — don't re-propose these:
   scheduling, no per-word history.
 - **iOS only.** No macOS, no iPad-specific UI, no Android/web. The Russian
   app's macOS reference role was dropped in the port.
-- **No speech recognition and no pronunciation test.** TTS only.
+- **No audio at all — no TTS, no speech recognition, no pronunciation test.**
+  TTS shipped in the port but was removed (2026-08): the da-DK system voices,
+  enhanced included, weren't worth hearing, and the reader already knows how
+  everything is pronounced. Don't re-propose speech features.
 - **No in-app authoring.** New content is added by editing `data_*.json` in
   this repo (typically via agent chat) and reaches installs through the content
   sync. Don't build tooling to make this easier — the workflow is the point.
