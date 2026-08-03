@@ -10,8 +10,8 @@ import SwiftUI
 /// three layers a phrase needs — what it literally says, what it actually
 /// means, and when you'd say it.
 ///
-/// The card owns exactly two gestures — tap to flip, swipe to mark (in session
-/// mode) — and no other controls; speak lives in the owning `EntryView`. (Glass
+/// The card owns exactly one gesture — tap to flip — and no controls; the
+/// flick that advances a session belongs to the enclosing `FlickCard`. (Glass
 /// buttons must not sit on the card: inside the `rotation3DEffect` flip they
 /// produce NaN layer geometry and crash.)
 ///
@@ -70,10 +70,17 @@ struct EntryCardView: View {
                     .padding(.vertical, 4)
                     .background(.white.opacity(0.2), in: Capsule())
                 Spacer()
-                Image(systemName: entry.isKnown ? "checkmark.circle.fill" : "circle")
-                    .font(.title2)
-                    .symbolRenderingMode(.hierarchical)
-                    .accessibilityLabel(entry.isKnown ? "Known" : "Not known")
+                // Only shown when flagged: smooth is the normal case and says
+                // nothing, so the chip appearing at all means something. This
+                // is also where "Clear Rusty" visibly takes effect.
+                if Warmth.isRusty(entry) {
+                    Label("Rusty", systemImage: "snowflake")
+                        .font(.footnote.weight(.semibold))
+                        .textCase(.uppercase)
+                        .padding(.horizontal, 10)
+                        .padding(.vertical, 4)
+                        .background(.white.opacity(0.2), in: Capsule())
+                }
             }
             if !entry.chips.isEmpty {
                 Text(entry.chips.joined(separator: " · "))

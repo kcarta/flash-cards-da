@@ -35,8 +35,9 @@ enum Seeder {
     /// field that changed, inserts entries the store doesn't have yet, and
     /// removes rows the bundle no longer ships (all matched by `seedKey`, so a
     /// respelled headword swaps cleanly instead of leaving a stale duplicate).
-    /// The bundle owns the entry list and every field except `isKnown` — the
-    /// only user state — which is never touched on surviving rows.
+    /// The bundle owns the entry list and every field except `lastSeen` and
+    /// `rust` — the only user state — which are never touched on surviving
+    /// rows.
     ///
     /// This is the delivery mechanism for new content: entries are authored by
     /// editing the bundled JSON (there is no in-app authoring), and the sync

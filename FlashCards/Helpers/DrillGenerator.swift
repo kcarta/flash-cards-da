@@ -14,8 +14,15 @@ enum DrillGenerator {
     static let blank = "＿＿＿"
 
     /// One generated cloze card.
+    ///
+    /// Identity is the generated `id` alone — deliberately, since a missed card
+    /// is re-queued as a second copy of itself and the two must stay
+    /// interchangeable to the view and to the missed set.
     struct Card: Identifiable, Hashable {
         let id = UUID()
+        /// The entry this came from, so the drill's verdict can be written back
+        /// as warmth when the card clears the hand.
+        let entry: Entry
         /// The carrier phrase with the token replaced by ``blank``.
         let prompt: String
         /// English rendering of the carrier, shown under the prompt so an
@@ -32,20 +39,28 @@ enum DrillGenerator {
         /// guide rather than the prepositions index — the index lists
         /// collocations by preposition and would hand over the answer.
         let link: GuideLink?
+
+        static func == (lhs: Card, rhs: Card) -> Bool { lhs.id == rhs.id }
+        func hash(into hasher: inout Hasher) { hasher.combine(id) }
     }
 
-    /// A shuffled drill session capped to a manageable hand.
+    /// A drill session capped to a manageable hand.
     ///
     /// Unlike the Russian app's form drills — which quizzed declensions and so
     /// drew only from words already met — this pool is simply the caller's
     /// *filtered* list, minus entries with no cloze token. The reader is a
-    /// fluent speaker for whom every entry is answerable on sight, so gating
-    /// on `isKnown` would only hide the material most worth practising; the
+    /// fluent speaker for whom every entry is answerable on sight, so gating on
+    /// user state would only hide the material most worth practising; the
     /// filters are how the pool gets shaped (see CLAUDE.md).
+    ///
+    /// Within that pool the hand is warmth-weighted rather than uniform, so the
+    /// capped twenty are spent on what has gone cold or stayed rusty. Weighting
+    /// the *entries* before mapping to cards keeps the sample honest: the
+    /// compactMap preserves order, so the prefix is the top of the weighted
+    /// draw and not a re-shuffle of it.
     static func session(from entries: [Entry], limit: Int = 20) -> [Card] {
-        entries
+        Warmth.weightedShuffle(entries)
             .compactMap(card(for:))
-            .shuffled()
             .prefix(limit)
             .map { $0 }
     }
@@ -65,6 +80,7 @@ enum DrillGenerator {
             : entry.exampleTranslation
 
         return Card(
+            entry: entry,
             prompt: carrier.replacingCharacters(in: range, with: blank),
             hint: hint,
             answer: String(carrier[range]),

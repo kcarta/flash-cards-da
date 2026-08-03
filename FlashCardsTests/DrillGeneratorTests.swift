@@ -114,12 +114,24 @@ final class DrillGeneratorTests: XCTestCase {
         XCTAssertFalse(cards.contains { $0.headword == "no token" })
     }
 
-    /// Not-known entries are included: the pool is the caller's list, so the
-    /// material most worth practising is never hidden.
+    /// Warmth only *orders* the hand — it never excludes. A just-seen smooth
+    /// entry is as eligible as a rusty one, because the pool is the caller's
+    /// filtered list and the reader can answer anything on sight.
     @MainActor
-    func testSessionIncludesNotKnownEntries() {
-        let unknown = entry(danish: "afhænge af", example: "Det afhænger af det.", cloze: "af")
-        unknown.isKnown = false
-        XCTAssertEqual(DrillGenerator.session(from: [unknown]).count, 1)
+    func testSessionIncludesEntriesAtEveryWarmth() {
+        let rusty = entry(danish: "afhænge af", example: "Det afhænger af det.", cloze: "af")
+        rusty.rust = Warmth.maxRust
+        let warm = entry(danish: "bestå af", example: "Den består af to dele.", cloze: "af")
+        warm.lastSeen = .now
+        XCTAssertEqual(DrillGenerator.session(from: [rusty, warm]).count, 2)
+    }
+
+    /// The generated card carries its source entry, which is what lets the
+    /// drill write its verdict back as warmth.
+    @MainActor
+    func testCardCarriesItsSourceEntry() throws {
+        let source = entry(danish: "bestå af", cloze: "af")
+        let card = try XCTUnwrap(DrillGenerator.card(for: source))
+        XCTAssertIdentical(card.entry, source)
     }
 }

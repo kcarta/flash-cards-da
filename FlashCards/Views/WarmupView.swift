@@ -6,8 +6,10 @@ import SwiftUI
 ///
 /// The third session type, next to cards and the cloze drill — and the only
 /// one that isn't retrieval. Nothing here is answered, graded, or persisted:
-/// there is no back face and no swipe, only a tap to move on. Everything the
-/// reader needs is on the front, because the exercise *is* reading it aloud.
+/// there is no back face, and the flick advances in *either* direction because
+/// there is no verdict to encode — reading a line aloud is not an exposure of
+/// the material, so warmth is untouched. Everything the reader needs is on the
+/// front, because the exercise *is* reading it aloud.
 struct WarmupView: View {
     let pool: [Entry]
 
@@ -66,17 +68,18 @@ struct WarmupView: View {
     }
 
     private func card(_ card: WarmupScript.Card) -> some View {
-        WarmupCardView(card: card)
-            .id(card.id)
-            .transition(.opacity)
-            .aspectRatio(0.7, contentMode: .fit)
-            .frame(maxWidth: 480, maxHeight: 680)
-            .padding(16)
-            .contentShape(Rectangle())
-            .onTapGesture {
-                advanceToken += 1
-                withAnimation(.easeInOut(duration: 0.25)) { index += 1 }
-            }
+        // No intent banner: both directions simply move on, so there is
+        // nothing to label.
+        FlickCard(
+            onCommit: { _ in advanceToken += 1 },
+            onFinish: { _ in index += 1 }
+        ) {
+            WarmupCardView(card: card)
+                .id(card.id)
+        }
+        .aspectRatio(0.7, contentMode: .fit)
+        .frame(maxWidth: 480, maxHeight: 680)
+        .padding(16)
     }
 }
 

@@ -1,25 +1,28 @@
 import SwiftUI
 
-enum KnownFilter: Hashable {
-    case all, known, unknown
+/// How the list narrows by user state. "Rusty" is anything flagged as not
+/// coming to hand; "Cold" is anything a session hasn't touched lately (see
+/// `Warmth`).
+enum WarmthFilter: Hashable {
+    case all, rusty, cold
 }
 
-/// Sheet for filtering the list by known status and category. The same filters
-/// shape the pool a session or drill draws from — that's how sessions are
-/// sized in this app, rather than a per-session card cap.
+/// Sheet for filtering the list by warmth and category. The same filters shape
+/// the pool a session or drill draws from — that's how sessions are sized in
+/// this app, rather than a per-session card cap.
 struct FilterView: View {
-    @Binding var knownFilter: KnownFilter
+    @Binding var warmthFilter: WarmthFilter
     @Binding var categoryFilters: [String: Bool]
     @Environment(\.dismiss) private var dismiss
 
     var body: some View {
         NavigationStack {
             Form {
-                Section("Status") {
-                    Picker("Status", selection: $knownFilter) {
-                        Text("All").tag(KnownFilter.all)
-                        Text("Known").tag(KnownFilter.known)
-                        Text("Not Known").tag(KnownFilter.unknown)
+                Section("Warmth") {
+                    Picker("Warmth", selection: $warmthFilter) {
+                        Text("All").tag(WarmthFilter.all)
+                        Text("Rusty").tag(WarmthFilter.rusty)
+                        Text("Cold").tag(WarmthFilter.cold)
                     }
                     .pickerStyle(.segmented)
                 }

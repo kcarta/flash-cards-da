@@ -1,7 +1,10 @@
 import SwiftUI
 
-/// One entry-list row: icon, the Danish formulation, English + category tag,
-/// and the known marker.
+/// One entry-list row: icon, the Danish formulation, English + category tag.
+///
+/// Carries no warmth indicator on purpose. Warmth is a scheduling input, not
+/// something to audit row by row, and the trailing space it would occupy is
+/// better spent letting the English gloss run before it truncates.
 struct EntryRow: View {
     let entry: Entry
     /// Hide the category capsule where it's redundant (a single-category list).
@@ -31,10 +34,6 @@ struct EntryRow: View {
                 }
             }
             Spacer()
-            Image(systemName: entry.isKnown ? "checkmark.circle.fill" : "circle")
-                .foregroundStyle(entry.isKnown ? .green : .secondary)
-                .contentTransition(.symbolEffect(.replace))
-                .symbolEffect(.bounce, value: entry.isKnown)
         }
     }
 }

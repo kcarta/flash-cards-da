@@ -42,9 +42,19 @@ final class Entry {
     /// (preferred, for context) or in `danish`; "" opts the entry out of
     /// drills entirely. See `DrillGenerator`.
     var cloze: String
-    /// User state — the only field the bundle does not own. "Known" here means
-    /// "warm enough to reach for in the moment", not "learned".
-    var isKnown: Bool
+    /// User state: when a session last put this entry in front of the reader,
+    /// or `nil` for never — the coldest state there is. Together with `rust`
+    /// it's the only thing the bundle does not own. See `Warmth`.
+    ///
+    /// The declaration-level defaults on both fields are what let SwiftData
+    /// migrate an installed store forward automatically — an added attribute
+    /// with no default is the usual reason lightweight migration refuses.
+    var lastSeen: Date? = nil
+    /// User state: how badly this one fails to come to hand, 0...3. Zero is
+    /// smooth; 3 is "reached for it and it wasn't there". Raised by the rusty
+    /// flick and by drill misses, worn back down one step per clean exposure,
+    /// and it multiplies the entry's sampling weight.
+    var rust: Int = 0
 
     init(
         danish: String,
@@ -57,7 +67,8 @@ final class Entry {
         usage: String = "",
         register: String = "",
         cloze: String = "",
-        isKnown: Bool = false
+        lastSeen: Date? = nil,
+        rust: Int = 0
     ) {
         self.danish = danish
         self.english = english
@@ -69,7 +80,8 @@ final class Entry {
         self.usage = usage
         self.register = register
         self.cloze = cloze
-        self.isKnown = isKnown
+        self.lastSeen = lastSeen
+        self.rust = rust
     }
 
     /// Natural identity used to de-duplicate on (re)seed. Includes `english`

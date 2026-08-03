@@ -37,7 +37,7 @@ struct SettingsView: View {
         }
         .formStyle(.grouped)
         .confirmationDialog(
-            "Reset all entries to defaults? This clears which ones you've marked known.",
+            "Reset all entries to defaults? This clears how warm everything is — what you've flagged rusty, and everything you've seen.",
             isPresented: $showingResetConfirm,
             titleVisibility: .visible
         ) {

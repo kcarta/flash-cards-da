@@ -7,9 +7,10 @@ enum SessionMode: Hashable {
     case shuffled  // session, shuffled
 }
 
-/// The card screen. In session modes, swipe right to mark known / left to mark
-/// not-known and advance; tap to flip. Single mode is view-only. The toolbar
-/// opens the guide behind the entry's category.
+/// The card screen. In session modes, tap to flip and flick the card up to
+/// move on; a flick down flags the entry rusty on the way past. Single mode is
+/// view-only and writes nothing — browsing into an entry from the list is not
+/// practice. The toolbar opens the guide behind the entry's category.
 struct EntryView: View {
     let mode: SessionMode
 
@@ -17,16 +18,18 @@ struct EntryView: View {
     @State private var entries: [Entry]
     @State private var index = 0
     @State private var isFlipped = false
-    @State private var drag: CGSize = .zero
     @State private var guideTarget: GuideTarget?
-    // Haptic feedback: `markToken` fires the feedback on each mark;
-    // `lastKnown` selects the style (success vs. a light impact).
+    // Haptic feedback: `markToken` fires the feedback on each flick or toolbar
+    // toggle; `lastWasRusty` selects the style.
     @State private var markToken = 0
-    @State private var lastKnown = false
+    @State private var lastWasRusty = false
 
     init(entries: [Entry], mode: SessionMode) {
         self.mode = mode
-        _entries = State(initialValue: mode == .shuffled ? entries.shuffled() : entries)
+        // Shuffled means warmth-weighted, not uniform: the coldest and rustiest
+        // tend to the front, so a burst of five cards is spent where it counts
+        // while a full pass still covers the pool.
+        _entries = State(initialValue: mode == .shuffled ? Warmth.weightedShuffle(entries) : entries)
     }
 
     private var current: Entry? {
@@ -43,26 +46,31 @@ struct EntryView: View {
         }
         .frame(maxWidth: .infinity, maxHeight: .infinity)
         .sensoryFeedback(trigger: markToken) { _, _ in
-            lastKnown ? .success : .impact(weight: .light)
+            lastWasRusty ? .impact(weight: .heavy) : .impact(weight: .light)
         }
         .navigationTitle(mode == .single ? "Entry" : "Session")
         .navigationBarTitleDisplayMode(.inline)
         .toolbar {
             ToolbarItemGroup(placement: .primaryAction) {
                 if let current {
-                    // Single mode has no marking swipe, so the toolbar carries
-                    // the known toggle. The card's checkmark updates live via
-                    // observation.
+                    // Single mode has no flick, so the toolbar carries the rusty
+                    // control — and it's the only place the flag can be *cleared*,
+                    // which is what makes a misfired flick cheap to undo. The
+                    // card's chip updates live via observation.
                     if mode == .single {
                         Button {
-                            current.isKnown.toggle()
+                            if Warmth.isRusty(current) {
+                                Warmth.clearRust(current)
+                            } else {
+                                Warmth.markRusty(current, seen: false)
+                            }
                             try? context.save()
-                            lastKnown = current.isKnown
+                            lastWasRusty = Warmth.isRusty(current)
                             markToken += 1
                         } label: {
                             Label(
-                                current.isKnown ? "Mark Not Known" : "Mark Known",
-                                systemImage: current.isKnown ? "checkmark.circle.fill" : "circle"
+                                Warmth.isRusty(current) ? "Clear Rusty" : "Mark Rusty",
+                                systemImage: Warmth.isRusty(current) ? "snowflake.circle.fill" : "snowflake"
                             )
                         }
                     }
@@ -94,42 +102,25 @@ struct EntryView: View {
 
     private func restart() {
         withAnimation {
-            if mode == .shuffled { entries.shuffle() }
+            if mode == .shuffled { entries = Warmth.weightedShuffle(entries) }
             isFlipped = false
-            drag = .zero
             index = 0
         }
     }
 
     private func cardStack(_ entry: Entry) -> some View {
-        ZStack {
-            // Swipe intent background (session modes only). The whole layer
-            // fades in with the drag distance, so at rest (drag == 0) it's
-            // invisible and never shows as a rim behind the card.
-            if mode != .single {
-                let progress = min(Double(abs(drag.width)) / 120, 1)
-                RoundedRectangle(cornerRadius: 28)
-                    .fill(drag.width >= 0 ? Color.green : Color.red)
-                    .overlay {
-                        HStack {
-                            Label("Known", systemImage: "checkmark")
-                                .opacity(drag.width > 0 ? 1 : 0)
-                            Spacer()
-                            Label("Not yet", systemImage: "xmark")
-                                .opacity(drag.width < 0 ? 1 : 0)
-                        }
-                        .font(.headline)
-                        .foregroundStyle(.white)
-                        .padding()
-                    }
-                    .opacity(progress)
-            }
-
+        FlickCard(
+            isEnabled: mode != .single,
+            up: FlickIntent(label: "Next", symbol: "arrow.up", color: .green),
+            down: FlickIntent(label: "Rusty", symbol: "snowflake", color: .orange),
+            onCommit: { direction in
+                lastWasRusty = direction == .down
+                markToken += 1
+            },
+            onFinish: { direction in advance(entry, direction) }
+        ) {
             EntryCardView(entry: entry, isFlipped: $isFlipped)
                 .id(entry.persistentModelID)
-                .offset(x: drag.width, y: 0)
-                .rotationEffect(.degrees(Double(drag.width) / 20))
-                .gesture(mode == .single ? nil : swipeGesture)
         }
         // Intrinsic portrait card centered in the available space, rather than
         // a full-bleed panel with content stranded at the edges.
@@ -138,34 +129,17 @@ struct EntryView: View {
         .padding(mode == .single ? 20 : 16)
     }
 
-    private var swipeGesture: some Gesture {
-        DragGesture()
-            .onChanged { drag = $0.translation }
-            .onEnded { value in
-                let threshold: CGFloat = 120
-                if abs(value.translation.width) > threshold {
-                    mark(known: value.translation.width > 0)
-                } else {
-                    withAnimation(.spring) { drag = .zero }
-                }
-            }
-    }
-
-    private func mark(known: Bool) {
-        guard let entry = current else { return }
-        entry.isKnown = known
-        try? context.save()
-        lastKnown = known
-        markToken += 1
-        // Fly the card off, then advance when that animation actually finishes
-        // — tying the step to the animation rather than a hard-coded delay.
-        withAnimation(.easeOut(duration: 0.2)) {
-            drag.width = known ? 600 : -600
-        } completion: {
-            isFlipped = false
-            drag = .zero
-            index += 1
+    /// Records what the flick meant and steps to the next card. Every card that
+    /// goes past counts as exposure — that's the point of a session — while a
+    /// downward flick additionally flags what wouldn't come to hand.
+    private func advance(_ entry: Entry, _ direction: FlickDirection) {
+        switch direction {
+        case .up: Warmth.expose(entry)
+        case .down: Warmth.markRusty(entry, seen: true)
         }
+        try? context.save()
+        isFlipped = false
+        index += 1
     }
 }
 

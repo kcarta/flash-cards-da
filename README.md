@@ -40,9 +40,13 @@ So this app is built for **activation, not learning**:
 ## Features
 
 - Searchable, filterable list of formulations (search Danish or English;
-  filter by category and by what you've marked known)
+  filter by category, and by what's gone rusty or cold)
 - Cards with a three-layer back: what it literally says, what it means, and
-  when you'd say it
+  when you'd say it. Flick a card up to move on, down to flag one that
+  wouldn't come to hand
+- Warmth-weighted sessions — no due dates or review queue, but a shuffled
+  session spends its cards on what you haven't seen lately and what keeps
+  failing
 - Cloze drill over the filtered pool — self-graded, missed cards re-queue until
   answered
 - Vocal warm-up — a short read-aloud sequence (vowel ladders, soft d, stød
@@ -58,8 +62,8 @@ So this app is built for **activation, not learning**:
 
 There's no in-app authoring, deliberately. New entries are added by editing the
 bundled `FlashCards/Resources/data_*.json` files; the seeder's content sync
-delivers them to an already-installed app on next launch, without touching what
-you've marked known. The test suite enforces the authoring contract — every
+delivers them to an already-installed app on next launch, without touching how
+warm anything is. The test suite enforces the authoring contract — every
 entry needs an example, every idiom a literal gloss, every collocation its
 preposition marked.
 

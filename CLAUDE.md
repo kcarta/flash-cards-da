@@ -37,8 +37,9 @@ Sources live under `FlashCards/` (a **synchronized file group** — see gotchas)
   applies the theme `.tint`, seeds on launch, shows `HomeView`. No platform
   fork — there is only one platform.
 - `Models/Entry.swift` — the single `@Model`. One Danish formulation plus its
-  gloss, example, literal gloss, usage note, register, and `cloze` token.
-  Optional prose fields are `""`, never `nil`. `Entry.sample` for previews.
+  gloss, example, literal gloss, usage note, register, and `cloze` token, and
+  the two user-state fields `lastSeen`/`rust`. Optional prose fields are `""`,
+  never `nil`. `Entry.sample` for previews.
 - `Models/SeedEntry.swift` — `Codable` decode-time mirror of one object in a
   bundled `data_*.json`; everything past the core four is optional.
 - `Models/GrammarTopic.swift` — the reference catalog registry: a page is
@@ -50,13 +51,15 @@ Sources live under `FlashCards/` (a **synchronized file group** — see gotchas)
 - `Views/` — `HomeView` (root: list/search/filter/sessions), `EntryRow`,
   `EntryView` (card session), `EntryCardView`, `DrillView` (cloze drill +
   its private card), `WarmupView` (vocal warm-up + its private card),
-  `FilterView`, `GrammarHomeView` (browsable reference
+  `FlickCard` (the shared throw gesture + card motion, used by all three
+  session screens), `FilterView`, `GrammarHomeView` (browsable reference
   index), `GrammarGuideView` (page rendering: `MarkdownBlock` parser, heading
   scroll targets, the generated `CategoryIndex`, pipe tables as aligned grids),
   `GrammarRulesSheet`, `SettingsView`.
-- `Helpers/` — `EntrySearch` (search filter + relevance ranking),
-  `DrillGenerator` (cloze cards), `WarmupScript` (warm-up stages + sampler),
-  `InlineMarkdown` (shared inline-markdown
+- `Helpers/` — `EntrySearch` (search filter + relevance ranking), `Warmth`
+  (the whole scheduling model: weight, weighted shuffle, and every mutation
+  of `lastSeen`/`rust`), `DrillGenerator` (cloze cards), `WarmupScript`
+  (warm-up stages + sampler), `InlineMarkdown` (shared inline-markdown
   `Text`), `SymbolHelper` (SF Symbol fallback), `AppTheme` (accent palette).
 - `Resources/` — `data_*.json` content + `grammar_rules/*.md` reference pages
   (per-category `<type>.md`, **optional**, and cross-cutting `concept_*.md`).
@@ -91,6 +94,12 @@ Inherited from the Russian app's Liquid Glass modernization (HIG + WWDC 2026):
 - **Color comes from the theme, never hardcoded.** `AppTheme` (8 saturated
   colors, all legible under white text) is persisted via
   `@AppStorage(AppTheme.storageKey)` and applied as `.tint` at the app root.
+- **The card gesture is a vertical flick, and it means the same thing
+  everywhere.** Up advances, down means "that one wasn't there" (rusty in a
+  card session, missed in the drill; the warm-up decides nothing, so both
+  directions simply advance). Horizontal drag tilts the card and snaps back
+  but never commits — there is no left/right verdict left in the app. All of
+  this lives in `FlickCard`; don't hand-roll a second drag gesture.
 - **Toolbar buttons use `Label`**, not bare `Image`.
 - **Card layout is a single three-region `VStack`** (header / flexible content /
   footer) per face — don't reintroduce independently-pinned ZStack layers; they
@@ -133,12 +142,18 @@ Deferred (with reasons):
   `Bundle.main.url(forResource: type, withExtension: "md")` with no
   `grammar_rules/` path. This is why concept guides need the `concept_` prefix —
   they share the bundle root with the `<type>.md` category guides.
-- **The bundle owns every field except `isKnown`.** The seed only fires on an
-  empty store, so `Seeder` runs a **content sync** on populated stores every
-  launch: fields that differ from the bundle are refreshed, newly-shipped
-  entries inserted, withdrawn ones deleted (all matched by `seedKey`). This is
-  the delivery mechanism for new content — never treat stored content fields as
-  user data. `ContentTests.testContentSyncPreservesUserState` guards `isKnown`.
+- **The bundle owns every field except `lastSeen` and `rust`.** The seed only
+  fires on an empty store, so `Seeder` runs a **content sync** on populated
+  stores every launch: fields that differ from the bundle are refreshed,
+  newly-shipped entries inserted, withdrawn ones deleted (all matched by
+  `seedKey`). This is the delivery mechanism for new content — never treat
+  stored content fields as user data.
+  `ContentTests.testContentSyncPreservesUserState` guards both user fields.
+- **`lastSeen`/`rust` carry declaration-level defaults** (`= nil`, `= 0`), and
+  that is load-bearing: an added attribute with no default is what makes
+  SwiftData refuse lightweight migration, and an installed app then hits the
+  `fatalError` in `FlashCardsApp`'s container. Any future user-state field
+  needs the same treatment.
 - **`cloze` must occur as a whole word in the entry's carrier phrase**
   (`example` if present, else `danish`). `DrillGenerator.tokenRange` matches on
   `\b` boundaries so blanking *af* doesn't gut *afhænger*.
@@ -176,14 +191,22 @@ Settled decisions — don't re-propose these:
   Prompting in English would train recall of our own glosses instead of the
   Danish phrase. This was considered explicitly and rejected.
 - **The cloze drill is the only retrieval exercise.** It stays inside Danish by
-  construction. No typed- or spoken-answer checking; self-graded, tap to reveal,
-  missed cards re-queue within the session. Session state only, never persisted.
+  construction. No typed- or spoken-answer checking; self-graded, tap to
+  reveal, missed cards re-queue within the session. Ordering and the re-queue
+  are session state, but the *outcome* is not: when a card finally clears the
+  hand it writes back through `Warmth` (a session with any miss adds rust, a
+  clean pass wears rust down). This reverses the port-era "never persisted"
+  rule — that rule existed because a drill result had nowhere useful to go
+  when `isKnown` was the only sink. The drill is the one place in the app
+  that measures something real, so its verdict is the best signal available.
 - **The warm-up is articulation, not retrieval** (shipped 2026-08). Four fixed
   stages — vowel ladders, soft d, stød minimal pairs, reduction frames — then
   five example sentences sampled from the store to read aloud, so it ends
   inside the app's own formulations. Nothing is answered, graded, or
-  persisted: no flip, no swipe, tap to advance. Three consequences worth
-  keeping straight:
+  persisted: no flip, no back face, and the flick advances either way because
+  there is no verdict to encode. Reading a sampled sentence aloud is **not**
+  an exposure — it doesn't touch warmth. Three consequences worth keeping
+  straight:
   - It draws on the **whole store, not the filtered pool** — the inverse of
     the drill's rule, because filters shape *what to practise* and this
     practises the mouth, not the material.
@@ -192,13 +215,39 @@ Settled decisions — don't re-propose these:
   - Card lines are grouped so a wrap can't split a contrast — one stød pair
     per line, one vowel series per line. Packing several onto a line looks
     tidier until it breaks *between* the halves of a pair.
-- **Drills draw from the caller's filtered pool, not from `isKnown` entries.**
-  (This inverts the Russian app's rule, where drilling declensions of unmet
-  words was pointless. Here every entry is answerable on sight, so gating on
-  `isKnown` would hide exactly the material worth practising.) Filters are how
-  the pool gets shaped — there is no per-session card cap beyond the drill's 20.
-- **Known state stays a plain binary.** No SRS, no Leitner boxes, no review
-  scheduling, no per-word history.
+- **Drills draw from the caller's filtered pool; warmth orders it but never
+  gates it.** (This inverts the Russian app's rule, where drilling declensions
+  of unmet words was pointless. Here every entry is answerable on sight, so
+  excluding on user state would hide exactly the material worth practising.)
+  Filters are how the pool gets shaped — there is no per-session card cap
+  beyond the drill's 20.
+- **User state is warmth, not known/not-known** (shipped 2026-08, replacing the
+  binary the port inherited). The reader knows every formulation, so "learned?"
+  was never the question — retrieval *speed* is, and it decays with time away
+  and varies by phrase. Two fields carry it: `lastSeen` and `rust` (0–3).
+  Sampling weight is their product, so shuffled sessions and the drill's hand
+  both spend their cards on what's gone cold or stayed rusty. Consequences
+  worth keeping straight:
+  - **There is no due date, queue, or backlog.** Weighting decides *which*
+    cards a session spends, never *whether* one is owed. Full SRS (Leitner,
+    SM-2, FSRS) was considered and rejected: it optimises retention under a
+    review contract and retires easy cards to long intervals — the opposite of
+    keeping a fluent speaker's phrasing warm — and its due dates turn an
+    opportunistic burst into homework.
+  - **A weighted shuffle, not a sort.** `Warmth.weightedShuffle` keeps every
+    entry in the draw, so a full pass still covers the pool.
+  - **Rust is raised from three places** — the downward flick in a card
+    session, a drill miss, and the list's leading swipe. That last one is the
+    capture path for failures that happen *out in the world*: it passes
+    `seen: false`, because flagging a row is a report about the past and must
+    not stamp the entry as just practised. Clearing lives only in the entry's
+    own toolbar, which keeps the swipe a verb rather than a toggle.
+  - **Browsing is not practice.** Opening an entry from the list (`.single`
+    mode) writes nothing.
+  - No streaks, charts, or store-temperature dashboards; no per-word history
+    beyond those two fields. `EntryRow` deliberately shows **no** warmth
+    indicator — warmth is a scheduling input, not something to audit row by
+    row — and the card face shows a chip only when an entry is flagged.
 - **iOS only.** No macOS, no iPad-specific UI, no Android/web. The Russian
   app's macOS reference role was dropped in the port.
 - **No audio at all — no TTS, no speech recognition, no pronunciation test.**

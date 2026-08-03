@@ -218,7 +218,7 @@ final class ContentTests: XCTestCase {
     }
 
     /// The content sync refreshes bundle-owned fields but never touches
-    /// `isKnown` — the only user state in the store.
+    /// `lastSeen` or `rust` — the only user state in the store.
     @MainActor
     func testContentSyncPreservesUserState() throws {
         let container = try inMemoryContainer()
@@ -227,7 +227,9 @@ final class ContentTests: XCTestCase {
 
         let entry = try XCTUnwrap(try context.fetch(FetchDescriptor<Entry>()).first)
         let key = entry.seedKey
-        entry.isKnown = true
+        let seen = Date(timeIntervalSince1970: 1_700_000_000)
+        entry.lastSeen = seen
+        entry.rust = 2
         entry.usage = "stale text that the bundle should overwrite"
         try context.save()
 
@@ -236,7 +238,8 @@ final class ContentTests: XCTestCase {
         let refreshed = try XCTUnwrap(
             try context.fetch(FetchDescriptor<Entry>()).first { $0.seedKey == key }
         )
-        XCTAssertTrue(refreshed.isKnown, "Content sync clobbered user state")
+        XCTAssertEqual(refreshed.lastSeen, seen, "Content sync clobbered lastSeen")
+        XCTAssertEqual(refreshed.rust, 2, "Content sync clobbered rust")
         XCTAssertNotEqual(refreshed.usage, "stale text that the bundle should overwrite")
     }
 
