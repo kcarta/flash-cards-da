@@ -101,6 +101,28 @@ Inherited from the Russian app's Liquid Glass modernization (HIG + WWDC 2026):
   but never commits — there is no left/right verdict left in the app. All of
   this lives in `FlickCard`; don't hand-roll a second drag gesture.
 - **Toolbar buttons use `Label`**, not bare `Image`.
+- **Toolbar grouping is semantic on iOS 26**, and it's the whole layout API:
+  adjacent items fuse into one glass capsule, and `ToolbarSpacer` is what
+  breaks them apart. `HomeView` reads as three groups — Settings+Reference
+  (leave this list) top-leading, Filters top-trailing, and search + the play
+  menu sharing the **bottom bar** via
+  `DefaultToolbarItem(kind: .search, placement: .bottomBar)` +
+  `ToolbarSpacer(.flexible)`. That bottom pairing is the stock iOS 26 pattern
+  (Notes, Reminders, Journal) and it exists for thumb reach: the primary action
+  belongs in the bottom-trailing corner, not the top.
+  - `.bottomBar` logs a console fault ("Adding 'UIKitToolbar' as a subview…")
+    plus constraint noise on iOS 26.4 — **FB21958289, open, and cosmetic**: the
+    UI renders correctly. Don't re-defer the bottom bar over these logs; the
+    port-era note here did exactly that, on a misread of the message. The one
+    real symptom (a bottom-bar `Menu` blanking 1–2s after dismissal) was fixed
+    in iOS 26.2.1, below our deployment floor.
+  - **A menu of choices is not a confirmation dialog.** `confirmationDialog` is
+    for confirming an action, mostly destructive (`SettingsView`'s reset is the
+    correct use). Session choice is a `Menu`, which anchors to its own button —
+    a dialog attached to the wrong view is what made the old sheet appear to
+    float randomly mid-screen.
+  - The screen's primary action earns `.buttonStyle(.glassProminent)`; nothing
+    else on the screen does.
 - **Card layout is a single three-region `VStack`** (header / flexible content /
   footer) per face — don't reintroduce independently-pinned ZStack layers; they
   overlap under long phrases / large Dynamic Type. Text is style-relative with
@@ -130,9 +152,7 @@ Deferred (with reasons):
   **No link syntax** — `[Foo]` renders literally, so cross-references between
   pages are written as plain prose. No third-party markdown library; extend
   the parser only when a page actually needs it.
-- **Bottom-bar search/filters** — `DefaultToolbarItem(kind: .search)` in
-  `.bottomBar` hits a confirmed framework bug on iOS 26.4+ (FB21958289: any
-  bottomBar item breaks the UIKit toolbar hierarchy). Revisit when Apple fixes it.
+- ~~**Bottom-bar search/filters**~~ — **shipped 2026-08**, see below.
 
 ## Current-state gotchas
 

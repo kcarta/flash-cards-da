@@ -4,12 +4,18 @@ import SwiftData
 /// The app root: a searchable, filterable list of formulations that launches
 /// card sessions and drills, and hosts the guides and settings.
 ///
-/// Layout note (carried over from the Russian app): filter/play stay in the top
-/// toolbar and search stays on the system default (bottom-placed on iOS 26).
-/// Moving them into `.bottomBar` with `DefaultToolbarItem(kind: .search)` hits
-/// a confirmed framework bug on iOS 26.4+ (FB21958289 — any bottomBar item
-/// breaks the UIKit toolbar hierarchy), and a hand-rolled `safeAreaInset` bar
-/// fights the list's content/hit-testing. Revisit once Apple fixes the FB.
+/// Layout note: this is the stock iOS 26 arrangement — search and the primary
+/// action share the bottom bar (`DefaultToolbarItem(kind: .search)`, a flexible
+/// `ToolbarSpacer`, then the play menu), exactly as Notes/Reminders/Journal do
+/// it, so the thing you reach for most is in thumb range. Navigation and the
+/// filter affordance stay up top.
+///
+/// The port-era note here claimed `.bottomBar` was unusable on iOS 26.4 per
+/// FB21958289. That was a misread: the FB is real and still open, but it emits
+/// a console *fault* ("Adding 'UIKitToolbar' as a subview…") plus constraint
+/// noise while rendering correctly. The one visible symptom — a bottom-bar
+/// `Menu` blanking for 1–2s after dismissal — was fixed in iOS 26.2.1, below
+/// our 26.4 floor. Expect the log noise; it joins the haptic flood.
 struct HomeView: View {
     @Environment(\.modelContext) private var context
     @Query private var entries: [Entry]
@@ -112,8 +118,8 @@ struct HomeView: View {
             }
             // Toolbar grouping is semantic on iOS 26: items in one group share
             // a glass capsule. Leading capsule is "leave this list" (Settings,
-            // Reference); trailing side splits Filters from the play menu with
-            // a spacer so the primary action reads as its own control.
+            // Reference); Filters sits top-trailing because it's a refinement,
+            // not the thing you open the app to do.
             .toolbar {
                 ToolbarItemGroup(placement: .topBarLeading) {
                     Button { showingSettings = true } label: {
@@ -129,8 +135,12 @@ struct HomeView: View {
                     }
                     .symbolVariant(filtersActive ? .fill : .none)
                 }
-                ToolbarSpacer(.fixed, placement: .primaryAction)
-                ToolbarItem(placement: .primaryAction) {
+                // Bottom bar: search field, flexible gap, primary action. The
+                // spacer is what keeps the search field from crowding the play
+                // button — without it they share one glass group.
+                DefaultToolbarItem(kind: .search, placement: .bottomBar)
+                ToolbarSpacer(.flexible, placement: .bottomBar)
+                ToolbarItem(placement: .bottomBar) {
                     Menu {
                         Button("Cards", systemImage: "rectangle.stack") {
                             path.append(.session(filtered, .ordered))
