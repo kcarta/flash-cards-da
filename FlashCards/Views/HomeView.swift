@@ -20,7 +20,6 @@ struct HomeView: View {
     @State private var categoryFilters: [String: Bool] = [:]
     @State private var showingFilters = false
     @State private var showingSettings = false
-    @State private var showingSession = false
 
     private var filtered: [Entry] {
         // One timestamp for the whole pass, so "cold" can't shift mid-filter.
@@ -111,29 +110,47 @@ struct HomeView: View {
                         .navigationBarTitleDisplayMode(.inline)
                 }
             }
+            // Toolbar grouping is semantic on iOS 26: items in one group share
+            // a glass capsule. Leading capsule is "leave this list" (Settings,
+            // Reference); trailing side splits Filters from the play menu with
+            // a spacer so the primary action reads as its own control.
             .toolbar {
-                ToolbarItem(placement: .cancellationAction) {
+                ToolbarItemGroup(placement: .topBarLeading) {
                     Button { showingSettings = true } label: {
                         Label("Settings", systemImage: "gearshape")
                     }
-                }
-                ToolbarItem(placement: .topBarLeading) {
                     Button { path.append(.grammarHome) } label: {
                         Label("Reference", systemImage: "book")
                     }
                 }
-                ToolbarItemGroup(placement: .primaryAction) {
+                ToolbarItem(placement: .primaryAction) {
                     Button { showingFilters = true } label: {
-                        Label(
-                            "Filters",
-                            systemImage: filtersActive
-                                ? "line.3.horizontal.decrease.circle.fill"
-                                : "line.3.horizontal.decrease"
-                        )
+                        Label("Filters", systemImage: "line.3.horizontal.decrease.circle")
                     }
-                    Button { showingSession = true } label: {
+                    .symbolVariant(filtersActive ? .fill : .none)
+                }
+                ToolbarSpacer(.fixed, placement: .primaryAction)
+                ToolbarItem(placement: .primaryAction) {
+                    Menu {
+                        Button("Cards", systemImage: "rectangle.stack") {
+                            path.append(.session(filtered, .ordered))
+                        }
+                        Button("Shuffled Cards", systemImage: "shuffle") {
+                            path.append(.session(filtered, .shuffled))
+                        }
+                        Button("Cloze Drill", systemImage: "character.cursor.ibeam") {
+                            path.append(.drill(filtered))
+                        }
+                        // Deliberately `entries`, not `filtered`: the warm-up is
+                        // articulation work, so the list filters have no bearing
+                        // on it.
+                        Button("Warm-up", systemImage: "waveform") {
+                            path.append(.warmup(entries))
+                        }
+                    } label: {
                         Label("Start Session", systemImage: "play.fill")
                     }
+                    .buttonStyle(.glassProminent)
                 }
             }
             .sheet(isPresented: $showingFilters) {
@@ -141,16 +158,6 @@ struct HomeView: View {
             }
             .sheet(isPresented: $showingSettings) {
                 SettingsView()
-            }
-            .confirmationDialog("Start a Session", isPresented: $showingSession, titleVisibility: .visible) {
-                Button("Cards") { path.append(.session(filtered, .ordered)) }
-                Button("Shuffled Cards") { path.append(.session(filtered, .shuffled)) }
-                Button("Cloze Drill") { path.append(.drill(filtered)) }
-                // Deliberately `entries`, not `filtered`: the warm-up is
-                // articulation work, so the list filters have no bearing on it.
-                Button("Warm-up") { path.append(.warmup(entries)) }
-            } message: {
-                Text("Cards show the Danish first — flick up to move on, down to flag one that wouldn't come; shuffled favours what's gone coldest. The drill blanks a word out of a phrase for you to fill in, and the warm-up is a short read-aloud sequence for your Danish voice.")
             }
             // Top-up rather than one-shot: on first launch this view can appear
             // before the seed saves, and the content sync can ship new
