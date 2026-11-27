@@ -1,0 +1,7 @@
+// Base configuration for the FlashCards project (all targets inherit it).
+//
+// The signing team is kept out of git: copy Local.xcconfig.example to
+// Local.xcconfig (git-ignored) and set DEVELOPMENT_TEAM to your Apple Team ID.
+// Without it the project still opens and builds; Xcode just asks for a team
+// when signing for a device.
+#include? "Local.xcconfig"

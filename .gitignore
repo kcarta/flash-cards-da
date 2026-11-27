@@ -53,3 +53,6 @@ fastlane/test_output
 
 # Stale worktree copied in from the Russian repo
 .claude/worktrees/
+
+# Local signing settings (Apple Team ID); see Config/Local.xcconfig.example
+Config/Local.xcconfig

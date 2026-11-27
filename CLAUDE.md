@@ -29,6 +29,13 @@ xcodebuild -scheme FlashCards -destination 'generic/platform=iOS Simulator' buil
 xcodebuild test -scheme FlashCards -destination 'platform=iOS Simulator,name=iPhone 17 Pro' -only-testing:FlashCardsTests
 ```
 
+The signing team is not in the project file: `Config/Signing.xcconfig` (the
+project's base configuration) optionally includes the git-ignored
+`Config/Local.xcconfig`, which sets `DEVELOPMENT_TEAM` — copy
+`Config/Local.xcconfig.example` on a fresh checkout. Never add
+`DEVELOPMENT_TEAM` back to `project.pbxproj`; if Xcode's Signing UI writes it
+there, move the value to `Local.xcconfig` instead.
+
 ## Layout
 
 Sources live under `FlashCards/` (a **synchronized file group** — see gotchas):
