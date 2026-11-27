@@ -80,7 +80,8 @@ xcodebuild -scheme FlashCards -destination 'generic/platform=iOS Simulator' buil
 Ideas that haven't earned their way in yet:
 
 - More categories: directional vs. locational adverbs (*op/oppe*, *hjem/hjemme*),
-  discourse connectors and softeners (*for resten*, *sådan set*)
+  discourse connectors and softeners (*for resten*, *sådan set*), reflexive
+  possessives (*sin/hans/hendes*)
 - Cloze cards for idioms and phrases, not just collocations and particles
 - A "phrase of the day" widget
 - Sorting in the home view (A–Z Danish, A–Z English, category)

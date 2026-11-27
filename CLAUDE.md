@@ -7,7 +7,9 @@ Ported 2026-08 from a Russian *beginner* flashcard app by carving that codebase
 down — the shell (SwiftData + seeder/content-sync, search, theming, sessions,
 guide renderer) survived; the Russian grammar machinery, the stress-mark layer,
 speech recognition, and the whole macOS target were deleted rather than
-generalized. `PORT_PLAN.md` records that plan and what remains of it.
+generalized. The port plan has been retired into this file; where its
+port-era rules differ from the decisions below (binary learned state, TTS,
+learned-only drill pool), this file wins.
 
 **There will never be a third language.** Do not propose generalizing anything
 into a plug-and-play language platform.
