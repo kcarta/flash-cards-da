@@ -18,7 +18,10 @@ The Xcode project lives at the **repo root** (`FlashCards.xcodeproj`) — open
 this. Single app target `FlashCards`; scheme `FlashCards`. The target and
 scheme keep the old name deliberately (renaming them means painful pbxproj
 surgery for no gain); only the *display* name is Flashkort, via
-`INFOPLIST_KEY_CFBundleDisplayName`. Bundle id `kcarta.Flashkort`.
+`INFOPLIST_KEY_CFBundleDisplayName`. Bundle id `kcarta.Flashkort`; the test
+targets are `kcarta.FlashkortTests` / `kcarta.FlashkortUITests` — keep them
+distinct from the Russian app's `kcarta.FlashCards*` ids, or the two apps' test
+runners overwrite each other on a shared device.
 
 Deployment target iOS 26.4; Xcode 26, Swift 6 language mode (full strict
 concurrency — the codebase builds clean under it). Default actor isolation is
