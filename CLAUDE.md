@@ -115,13 +115,14 @@ Inherited from the Russian app's Liquid Glass modernization (HIG + WWDC 2026):
 - **Toolbar buttons use `Label`**, not bare `Image`.
 - **Toolbar grouping is semantic on iOS 26**, and it's the whole layout API:
   adjacent items fuse into one glass capsule, and `ToolbarSpacer` is what
-  breaks them apart. `HomeView` reads as three groups — Settings+Reference
-  (leave this list) top-leading, Filters top-trailing, and search + the play
-  menu sharing the **bottom bar** via
-  `DefaultToolbarItem(kind: .search, placement: .bottomBar)` +
-  `ToolbarSpacer(.flexible)`. That bottom pairing is the stock iOS 26 pattern
-  (Notes, Reminders, Journal) and it exists for thumb reach: the primary action
-  belongs in the bottom-trailing corner, not the top.
+  breaks them apart. `HomeView` splits by *what the control acts on*: the top
+  bar is navigation only (Settings top-leading, Reference top-trailing), and
+  everything acting on the list itself is in the **bottom bar** — Filters fused
+  to `DefaultToolbarItem(kind: .search, placement: .bottomBar)` in one capsule,
+  a `ToolbarSpacer(.flexible)`, then the play menu. Item/search/spacer/action
+  is the shape Apple's toolbar docs use, and the bottom placement exists for
+  thumb reach: the primary action belongs in the bottom-trailing corner, not
+  the top.
   - `.bottomBar` logs a console fault ("Adding 'UIKitToolbar' as a subview…")
     plus constraint noise on iOS 26.4 — **FB21958289, open, and cosmetic**: the
     UI renders correctly. Don't re-defer the bottom bar over these logs; the

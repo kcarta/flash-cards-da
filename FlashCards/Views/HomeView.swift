@@ -4,11 +4,12 @@ import SwiftData
 /// The app root: a searchable, filterable list of formulations that launches
 /// card sessions and drills, and hosts the guides and settings.
 ///
-/// Layout note: this is the stock iOS 26 arrangement — search and the primary
-/// action share the bottom bar (`DefaultToolbarItem(kind: .search)`, a flexible
-/// `ToolbarSpacer`, then the play menu), exactly as Notes/Reminders/Journal do
-/// it, so the thing you reach for most is in thumb range. Navigation and the
-/// filter affordance stay up top.
+/// Layout note: this is the stock iOS 26 arrangement — filters, search and the
+/// primary action share the bottom bar (`DefaultToolbarItem(kind: .search)`, a
+/// flexible `ToolbarSpacer`, then the play menu), much as Notes/Reminders/
+/// Journal do it, so everything you reach for is in thumb range. The top bar
+/// is left to navigation: Settings out of the app's content, Reference across
+/// to the guides.
 ///
 /// The port-era note here claimed `.bottomBar` was unusable on iOS 26.4 per
 /// FB21958289. That was a misread: the FB is real and still open, but it emits
@@ -117,27 +118,30 @@ struct HomeView: View {
                 }
             }
             // Toolbar grouping is semantic on iOS 26: items in one group share
-            // a glass capsule. Leading capsule is "leave this list" (Settings,
-            // Reference); Filters sits top-trailing because it's a refinement,
-            // not the thing you open the app to do.
+            // a glass capsule. The top bar is navigation only — Settings out,
+            // Reference across — and everything that acts on *this list* lives
+            // in the bottom bar, in thumb range.
             .toolbar {
-                ToolbarItemGroup(placement: .topBarLeading) {
+                ToolbarItem(placement: .topBarLeading) {
                     Button { showingSettings = true } label: {
                         Label("Settings", systemImage: "gearshape")
                     }
+                }
+                ToolbarItem(placement: .topBarTrailing) {
                     Button { path.append(.grammarHome) } label: {
                         Label("Reference", systemImage: "book")
                     }
                 }
-                ToolbarItem(placement: .primaryAction) {
+                // Bottom bar: filters fused to the search field (both narrow
+                // the list, so they share a capsule — no spacer between them),
+                // flexible gap, then the primary action. Item/search/spacer/
+                // action is the shape Apple's own toolbar docs use.
+                ToolbarItem(placement: .bottomBar) {
                     Button { showingFilters = true } label: {
                         Label("Filters", systemImage: "line.3.horizontal.decrease.circle")
                     }
                     .symbolVariant(filtersActive ? .fill : .none)
                 }
-                // Bottom bar: search field, flexible gap, primary action. The
-                // spacer is what keeps the search field from crowding the play
-                // button — without it they share one glass group.
                 DefaultToolbarItem(kind: .search, placement: .bottomBar)
                 ToolbarSpacer(.flexible, placement: .bottomBar)
                 ToolbarItem(placement: .bottomBar) {
